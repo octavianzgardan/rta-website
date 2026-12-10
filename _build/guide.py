@@ -68,7 +68,7 @@ NEW = [
 <li>Dimenticare la dichiarazione di compatibilità del nuovo RT, che va allegata alla pratica.</li>
 </ul>
 <h2>Quanto costa sostituire l'RT</h2>
-<p>Con me ricevi un preventivo scritto in giornata, senza vincoli di durata, e la pratica di subentro ha priorità quando la scadenza è vicina. <a href="/cambio-responsabile-tecnico/">Ecco come funziona il cambio di RT</a>.</p>
+<p>Con me vedi subito il prezzo online, e la pratica di subentro ha priorità quando la scadenza è vicina. <a href="/cambio-responsabile-tecnico/">Ecco come funziona il cambio di RT</a>.</p>
 """,
     },
     {

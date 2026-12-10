@@ -75,7 +75,7 @@ def home():
   <h2 class="t">Un solo referente per Albo e RENTRI.</h2>
   <div class="grid g4 mt-2">
     <a class="card" href="/iscrizione-albo-gestori-ambientali/"><h3>Iscrizione all'Albo</h3><p>Prima iscrizione in Categoria 4 o 5, con RT incluso.</p><span class="more">Dettagli →</span></a>
-    <a class="card" href="/responsabile-tecnico-esterno/"><h3>Responsabile Tecnico esterno</h3><p>Incarico di RT per Cat. 1, 4 e 5, rinnovi e variazioni inclusi.</p><span class="more">Dettagli →</span></a>
+    <a class="card" href="/responsabile-tecnico-esterno/"><h3>Responsabile Tecnico esterno</h3><p>Incarico effettivo di RT per Cat. 1, 4 e 5, con avvisi su tutte le scadenze.</p><span class="more">Dettagli →</span></a>
     <a class="card" href="/fir-digitale-xfir/"><h3>FIR digitale e RENTRI</h3><p>Configurazione o gestione dei formulari per tuo conto.</p><span class="more">Dettagli →</span></a>
     <a class="card" href="/variazioni-albo/"><h3>Variazioni</h3><p>Nuovo mezzo, nuovi codici EER, cambio classe.</p><span class="more">Dettagli →</span></a>
   </div>
@@ -99,7 +99,7 @@ def home():
       <li>Risposta su WhatsApp in giornata nei giorni lavorativi</li>
       <li>Preventivo scritto prima di iniziare, oneri pubblici separati</li>
       <li>Se una pratica viene respinta per un mio errore, la ripresento senza costi</li>
-      <li>Nessun vincolo: disdetta con 60 giorni di preavviso</li></ul>
+      <li>Disdetta con 60 giorni di preavviso</li></ul>
     <h3 class="mt-2">Cosa non ti prometto</h3><ul class="x-list mt-1">
       <li>Tempi certi dell'Albo: decide la Sezione regionale</li>
       <li>Firme senza controlli: l'incarico di RT deve essere effettivo</li></ul></div>

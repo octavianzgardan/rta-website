@@ -9,13 +9,13 @@ RT_FAQ = [
     ("Puoi essere RT di più aziende?",
      "Sì. Per ogni incarico consegno all'impresa la dichiarazione di compatibilità con gli altri incarichi, come richiesto dall'Albo, e accetto solo il numero di clienti che riesco a seguire davvero."),
     ("Cosa è incluso nel canone?",
-     "Incarico di RT, gestione del rapporto con l'Albo, rinnovi, variazioni dei mezzi e dei codici EER, attestazioni di idoneità, aggiornamenti normativi, supporto in caso di controlli e risposta in giornata. A parte: prima iscrizione, gestione dei FIR, MUD e pratiche straordinarie."),
+     "Incarico di RT, gestione del rapporto con l'Albo, attestazioni di idoneità, aggiornamenti normativi, avvisi sulle scadenze, supporto in caso di controlli e risposta in giornata. A parte: prima iscrizione, variazioni all'Albo (nuovo mezzo, codici EER, classe: 250 €), rinnovo, gestione dei FIR, MUD e pratiche straordinarie."),
 ]
 
 def rt_esterno():
     items = [("Home", "/"), ("Responsabile Tecnico esterno", "/responsabile-tecnico-esterno/")]
     b = page_hero(items, "Responsabile Tecnico esterno per l'Albo Gestori Ambientali",
-                  "Sono il Responsabile Tecnico della tua impresa per le categorie 1, 4 e 5. Tu lavori, io tengo in regola iscrizione, mezzi, codici EER e scadenze. Senza vincoli di durata.") + f'''
+                  "Sono il Responsabile Tecnico della tua impresa per le categorie 1, 4 e 5. Tu lavori, io tengo in regola iscrizione, mezzi, codici EER e scadenze.") + f'''
 <section class="s"><div class="wrap split">
   <div>
     <h2 class="t">Cosa faccio come tuo RT</h2>
@@ -24,7 +24,7 @@ def rt_esterno():
       <li>Attesto l'idoneità dei mezzi per i rifiuti che trasporti</li>
       <li>Controllo che i codici EER trasportati siano quelli autorizzati</li>
       <li>Verifico che impianti e destinatari a cui conferisci siano autorizzati</li>
-      <li>Gestisco rinnovi, variazioni mezzi, codici e classe</li>
+      <li>Preparo rinnovi e variazioni (mezzi, codici, classe), come servizio a parte</li>
       <li>Ti avviso delle scadenze: diritto annuale entro il 30 aprile, rinnovi, MUD</li>
       <li>Ti affianco in caso di controlli di ARPA, Carabinieri Forestali o Polizia Stradale</li>
       <li>Ti spiego le novità normative in parole semplici, con cosa devi fare</li>
@@ -52,7 +52,7 @@ def rt_esterno():
            "provider": {"@type": "Person", "name": "Octavian Zgardan"}, "areaServed": "IT",
            "offers": {"@type": "Offer", "price": "290", "priceCurrency": "EUR", "description": "Canone mensile Cat. 4, classe F, 1 mezzo"}}
     return page("/responsabile-tecnico-esterno/", "Responsabile Tecnico esterno Albo Gestori Ambientali | Preventivo gratuito",
-                "RT esterno per imprese iscritte all'Albo Gestori Ambientali in Cat. 1, 4 e 5: incarico effettivo, rinnovi e variazioni inclusi, supporto nei controlli. Senza vincoli, preventivo gratuito.",
+                "RT esterno per imprese iscritte all'Albo Gestori Ambientali in Cat. 1, 4 e 5: incarico effettivo, avvisi sulle scadenze, supporto nei controlli. Preventivo gratuito, prezzo subito online.",
                 b, [breadcrumb_schema(items), faq_schema(RT_FAQ), svc])
 
 FIR_FAQ = [
@@ -105,7 +105,7 @@ def fir():
 def variazioni():
     items = [("Home", "/"), ("Variazioni Albo", "/variazioni-albo/")]
     faqs = [("Entro quando va comunicato un nuovo mezzo?", "Entro 30 giorni. In caso di urgenza si può chiedere l'utilizzo immediato del mezzo con una procedura dedicata, in attesa del provvedimento."),
-            ("Le variazioni sono incluse nel canone RT?", "Sì, per i miei clienti con canone RT le variazioni di mezzi, codici EER e classe sono incluse. Restano a carico dell'impresa solo gli oneri pubblici.")]
+            ("Le variazioni sono incluse nel canone RT?", "No: ogni variazione all'Albo (nuovo mezzo, codici EER, classe) è un servizio a parte, 250 € per i miei clienti con canone RT. Gli oneri pubblici dell'Albo restano a carico dell'impresa.")]
     b = page_hero(items, "Variazioni all'Albo: nuovo mezzo, codici EER, classe",
                   "Hai comprato un mezzo, vuoi trasportare un nuovo tipo di rifiuto o stai superando le tonnellate della tua classe? La variazione va fatta prima di trasportare, e per i mezzi entro 30 giorni.") + f'''
 <section class="s"><div class="wrap">
@@ -120,7 +120,7 @@ def variazioni():
 {cta_band("Devi fare una variazione?", "Dimmi cosa cambia: ti mando la lista dei documenti e il costo.", "Ciao Octavian, devo fare una variazione all'Albo: ")}
 '''
     return page("/variazioni-albo/", "Variazioni Albo Gestori Ambientali: nuovo mezzo, codici EER, classe",
-                "Variazione all'Albo Gestori Ambientali per nuovo mezzo, nuovi codici EER o cambio classe, entro i 30 giorni previsti. Inclusa per i clienti con canone RT.",
+                "Variazione all'Albo Gestori Ambientali per nuovo mezzo, nuovi codici EER o cambio classe, entro i 30 giorni previsti. Per i clienti con canone RT: 250 €.",
                 b, [breadcrumb_schema(items), faq_schema(faqs)])
 
 def settore_autospurghi():
@@ -246,8 +246,8 @@ def preventivo():
   </div>
   <div>
     <div class="card"><h3>Cosa è incluso nel canone</h3><ul class="check-list mt-1">
-      <li>Nomina e incarico effettivo di RT</li><li>Rinnovi, variazioni mezzi e codici EER</li><li>Attestazioni di idoneità dei mezzi</li><li>Aggiornamenti normativi e avvisi sulle scadenze</li><li>Supporto in caso di controlli</li><li>Risposta in giornata su WhatsApp</li></ul>
-      <p class="mt-1 small muted">Preventivo gratuito e senza impegno. Oneri pubblici sempre indicati a parte. Nessun vincolo di durata.</p></div>
+      <li>Nomina e incarico effettivo di RT</li><li>Attestazioni di idoneità dei mezzi</li><li>Aggiornamenti normativi e avvisi sulle scadenze</li><li>Supporto in caso di controlli</li><li>Risposta in giornata su WhatsApp</li></ul>
+      <p class="mt-1 small muted">Preventivo gratuito e senza impegno. Oneri pubblici sempre indicati a parte. Variazioni all'Albo a parte (250 €). Disdetta con 60 giorni di preavviso.</p></div>
     <div class="note mt-1">Ti serve solo il FIR digitale? Vedi <a href="/fir-digitale-xfir/">configurazione RENTRI e gestione FIR</a>.</div>
   </div>
 </div></section>
