@@ -10,8 +10,8 @@ EMAIL = "octavian@responsabiletecnicoambientale.it"
 AREA_URL = "https://area.responsabiletecnicoambientale.it"
 # RTA Hub quote questionnaire (Account → Link del questionario). The price is shown after an email code.
 PREVENTIVO_URL = "https://area.responsabiletecnicoambientale.it/preventivo/24c53aa99a2b7f16bb8e5e2c"
-UPDATED = "2026-10-26"
-UPDATED_IT = "26 ottobre 2026"
+UPDATED = "2026-12-10"
+UPDATED_IT = "10 dicembre 2026"
 
 def wa(text="Ciao Octavian, ti scrivo dal sito. Mi serve un'informazione sul Responsabile Tecnico."):
     return "https://wa.me/393472915487?text=" + quote(text)
@@ -105,7 +105,7 @@ def footer():
       <a href="/privacy/">Privacy</a>
     </div>
   </div>
-  <div class="legal"><span>© 2026 Octavian Zgardan · Responsabile Tecnico Ambientale · Regime forfettario</span><span>Aggiornato il {UPDATED_IT}</span></div>
+  <div class="legal"><span>© 2026 Octavian Zgardan · Responsabile Tecnico Ambientale · P.IVA 03098160348 · Regime forfettario</span><span>Via Alceste De Ambris 11, 43122 Parma</span></div>
 </div></footer>
 <div class="mobile-bar">{btn_price()}</div>
 <div id="cookie-banner" role="dialog" aria-label="Cookie"><span>Uso solo cookie tecnici e Google Fonts per i caratteri. Dettagli nella <a href="/privacy/">privacy</a>.</span><span><button class="acc" data-v="1">Ok, chiaro</button></span></div>'''

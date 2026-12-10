@@ -29,7 +29,7 @@ def home():
     <p class="lead">Per chi inizia a trasportare rifiuti per conto di altri: autospurghi, traslochi e sgomberi, edilizia, ditte di trasporto. Preparo e presento io la domanda, scelgo con te categoria e codici giusti e divento il tuo Responsabile Tecnico. Tu pensi a lavorare.</p>
     <div class="cta-row">{btn_price()}{btn_mail("Preferisci scrivermi?", "Ciao Octavian, devo iscrivermi all'Albo Gestori Ambientali. La mia attività è: ")}</div>
     <ul class="hero-points">
-      <li>Preventivo scritto e gratuito, in giornata</li>
+      <li>Prezzo subito online, gratis e senza impegno</li>
       <li>Oneri pubblici dell'Albo indicati voce per voce</li>
       <li>Un solo referente: rispondo io, entro un giorno lavorativo</li>
     </ul>
@@ -47,6 +47,14 @@ def home():
   <span>Responsabile Tecnico iscritto all'Albo dal 2024</span><span>Categorie 1, 4 e 5 · classe F</span><span>Pratiche telematiche in tutta Italia</span><span>In sede in Emilia-Romagna e Lombardia</span>
 </div></div>
 
+<section class="s tight white"><div class="wrap">
+  <div class="grid g4 center">
+    <div><strong style="font-size:1.8rem">5</strong><br><span class="muted">imprese seguite come RT</span></div>
+    <div><strong style="font-size:1.8rem">4-5 settimane</strong><br><span class="muted">dalla domanda all'iscrizione, nelle ultime pratiche</span></div>
+    <div><strong style="font-size:1.8rem">2 regioni</strong><br><span class="muted">Lombardia ed Emilia-Romagna</span></div>
+    <div><strong style="font-size:1.8rem">Dal 2024</strong><br><span class="muted">Responsabile Tecnico iscritto all'Albo</span></div>
+  </div>
+</div></section>
 <section class="s"><div class="wrap">
   <div class="tag">Prima iscrizione</div>
   <h2 class="t">Dall'idea al primo trasporto in regola, in quattro passi.</h2>
@@ -82,6 +90,16 @@ def home():
   <p class="mt-2 muted">Alcuni esempi di attività che seguo: <a href="/settori/autospurghi/">autospurghi</a>, <a href="/settori/traslochi-sgomberi/">traslochi e sgomberi</a>, <a href="/settori/edilizia-demolizioni-strade/">edilizia, demolizioni e strade</a>.</p>
 </div></section>
 
+<section class="s"><div class="wrap">
+  <div class="tag">Casi reali</div>
+  <h2 class="t">Alcune imprese che seguo.</h2>
+  <p class="sub">Senza nomi, per rispetto dei clienti. Tempi e numeri sono quelli veri.</p>
+  <div class="grid g3">
+    <div class="card"><span class="badge">Autospurgo · provincia di Parma</span><h3>Iscritto in 4 settimane</h3><p>Prima iscrizione in Categoria 4: domanda presentata il 19 agosto, delibera il 14 settembre 2026. Poi iscrizione RENTRI, FIR digitale configurato e una variazione per aggiungere un nuovo codice EER.</p></div>
+    <div class="card"><span class="badge">Sgomberi e traslochi · provincia di Milano</span><h3>Iscritto in 5 settimane</h3><p>Ditta individuale con 2 furgoni, uno in leasing. Domanda il 21 ottobre, delibera il 26 novembre 2026, con 38 codici EER scelti sui lavori che fa davvero.</p></div>
+    <div class="card"><span class="badge">Edilizia · provincia di Parma</span><h3>Seguita dal 2024</h3><p>Due società, trasporto di macerie e rifiuti da cantiere. Ho formato il loro personale sul FIR digitale: oggi i formulari li emettono da soli, io controllo e li avviso delle scadenze.</p></div>
+  </div>
+</div></section>
 <section class="s white"><div class="wrap split">
   <div>
     <div class="tag">Come lavoro</div>
