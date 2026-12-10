@@ -96,7 +96,7 @@ def fir():
   </div>
   <div>{faq_html(FIR_FAQ)}</div>
 </div></section>
-{cta_band("Bloccato con un FIR adesso?", "Mandami uno screenshot dell'errore su WhatsApp: ti dico cosa fare.", "Ciao Octavian, ho questo errore con il FIR digitale: ")}
+{cta_band("Bloccato con un FIR adesso?", "Mandami per email uno screenshot dell'errore: ti dico cosa fare.", "Ciao Octavian, ho questo errore con il FIR digitale: ")}
 '''
     return page("/fir-digitale-xfir/", "FIR digitale (xFIR) e RENTRI per trasportatori | Configurazione e gestione",
                 "Dal 16 settembre 2026 il FIR è solo digitale. Configurazione RENTRI per trasportatori, oppure gestione dei FIR per tuo conto. Prezzo su misura in base ai FIR che fai. Risposta in giornata.",
@@ -143,7 +143,7 @@ def settore_autospurghi():
     </ul>
   </div>
   <div class="card"><h3>Esperienza diretta</h3><p>Seguo autospurghi in Emilia-Romagna: iscrizione, aggiunta di codici EER, documentazione per gli impianti di trattamento e passaggio al FIR digitale. Conosco i problemi concreti del settore.</p>
-    <h3 class="mt-2">Preventivo</h3><p>Gratis e in giornata: scrivimi su WhatsApp.</p></div>
+    <h3 class="mt-2">Preventivo</h3><p>Gratis: <a href="/preventivo/">calcola il prezzo online</a> in 2 minuti.</p></div>
 </div></section>
 <section class="s white"><div class="wrap narrow">{faq_html(faqs)}</div></section>
 {cta_band("Hai un autospurgo?", "Scrivimi: ti dico in giornata se la tua iscrizione è a posto.", "Ciao Octavian, ho un autospurgo. Vorrei un check-up della mia iscrizione all'Albo. ")}
@@ -179,7 +179,7 @@ def chi_sono():
   <div class="prose">
     <p>Sono iscritto all'Albo Nazionale Gestori Ambientali come <strong>Responsabile Tecnico per le categorie 1, 4 e 5, classe F</strong>, dal 2024. Puoi verificarlo in qualsiasi momento sugli elenchi pubblici dell'Albo.</p>
     <p>Il trasporto lo conosco dall'interno: sono <strong>Transport Manager</strong> in un'azienda di autotrasporto di famiglia a Parma. So cosa significa avere un mezzo fermo, un autista che chiama da un piazzale o una scadenza che arriva nel momento peggiore.</p>
-    <p>Ho una laurea in Economia all'Università Cattolica (110 e lode) e lavoro in modo digitale: niente pile di carta, documenti caricati una volta sola, risposte veloci su WhatsApp.</p>
+    <p>Ho una laurea in Economia all'Università Cattolica (110 e lode) e lavoro in modo digitale: niente pile di carta, documenti caricati una volta sola, risposte veloci per email.</p>
     <p>Seguo un numero limitato di imprese, e ognuna direttamente: quando scrivi, rispondo io. Per ogni incarico consegno la dichiarazione di compatibilità con gli altri incarichi, come richiesto dall'Albo.</p>
     <div class="pills"><span class="pill">RT Cat. 1, 4, 5 – classe F</span><span class="pill">Iscritto dal 2024</span><span class="pill">Transport Manager</span><span class="pill">Parma · Milano · tutta Italia</span></div>
     <div class="cta-row mt-2">{btn_wa()}{btn_call()}</div>
@@ -195,13 +195,13 @@ def chi_sono():
 def contatti():
     items = [("Home", "/"), ("Contatti", "/contatti/")]
     b = page_hero(items, "Contatti e check-up gratuito",
-                  "Il modo più veloce è WhatsApp: rispondo in giornata nei giorni lavorativi, anche la sera.", False) + f'''
+                  "Scrivimi per email: rispondo entro un giorno lavorativo. Se vuoi solo sapere quanto costa, il preventivo online ti dà il prezzo in 2 minuti.", False) + f'''
 <section class="s"><div class="wrap split">
   <div class="card">
-    <h3>Scrivimi su WhatsApp</h3>
-    <div class="cta-row mt-1">{btn_wa()}{btn_call()}</div>
-    <p class="mt-2">Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-    <p class="mt-1 small muted">Numero WhatsApp: {PHONE}. Rispondo in giornata nei giorni lavorativi. Puoi mandarmi direttamente foto di documenti ed errori.</p>
+    <h3>Scrivimi una email</h3>
+    <p class="mt-1"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <div class="cta-row mt-1">{btn_mail()}{btn_price("Calcola il prezzo")}</div>
+    <p class="mt-1 small muted">Rispondo entro un giorno lavorativo. Puoi allegare foto di documenti ed errori.</p>
   </div>
   <div class="card urgent">
     <span class="badge">Gratis, senza impegno</span>
@@ -221,7 +221,7 @@ def contatti():
 <section class="s white tight"><div class="wrap center"><p>Vuoi sapere subito quanto costa? <a href="/preventivo/">Calcola il prezzo in 2 minuti</a>.</p></div></section>
 '''
     return page("/contatti/", "Contatti e check-up gratuito Albo Gestori Ambientali | Octavian Zgardan",
-                "Contatta Octavian Zgardan, Responsabile Tecnico Ambientale: WhatsApp 347 291 5487. Check-up gratuito della tua posizione all'Albo e al RENTRI.",
+                "Contatta Octavian Zgardan, Responsabile Tecnico Ambientale: octavian@responsabiletecnicoambientale.it. Check-up gratuito della tua posizione all'Albo e al RENTRI.",
                 b, [breadcrumb_schema(items)])
 
 def preventivo():
@@ -242,11 +242,11 @@ def preventivo():
     <ul style="list-style:none;padding:0;margin:0">{righe}</ul>
     <a class="btn btn-call btn-block mt-2" href="{PREVENTIVO_URL}">Calcola il prezzo →</a>
     <p class="small muted mt-1">Non paghi nulla adesso: prima ricevi il contratto da leggere e firmare. Casi particolari (rifiuti pericolosi, più categorie, tanti mezzi)? Il questionario ti propone una breve chiamata.</p>
-    <div class="mt-1">{btn_wa("Preferisco scrivere su WhatsApp", "Ciao Octavian, vorrei un preventivo per il Responsabile Tecnico. ", "btn-sm")}</div>
+    <div class="mt-1">{btn_mail("Preferisco scrivere una email", "Ciao Octavian, vorrei un preventivo per il Responsabile Tecnico. ", "btn-sm")}</div>
   </div>
   <div>
     <div class="card"><h3>Cosa è incluso nel canone</h3><ul class="check-list mt-1">
-      <li>Nomina e incarico effettivo di RT</li><li>Attestazioni di idoneità dei mezzi</li><li>Aggiornamenti normativi e avvisi sulle scadenze</li><li>Supporto in caso di controlli</li><li>Risposta in giornata su WhatsApp</li></ul>
+      <li>Nomina e incarico effettivo di RT</li><li>Attestazioni di idoneità dei mezzi</li><li>Aggiornamenti normativi e avvisi sulle scadenze</li><li>Supporto in caso di controlli</li><li>Risposta entro un giorno lavorativo</li></ul>
       <p class="mt-1 small muted">Preventivo gratuito e senza impegno. Oneri pubblici sempre indicati a parte. Variazioni all'Albo a parte (250 €). Disdetta con 60 giorni di preavviso.</p></div>
     <div class="note mt-1">Ti serve solo il FIR digitale? Vedi <a href="/fir-digitale-xfir/">configurazione RENTRI e gestione FIR</a>.</div>
   </div>
@@ -286,7 +286,7 @@ def area_clienti():
 </div>
 <div class="card mt-2" style="max-width:460px;margin-left:auto;margin-right:auto">
   <h3>Hai una domanda o un problema?</h3>
-  <p>Scrivimi su WhatsApp, anche con foto di documenti o errori. Rispondo in giornata nei giorni lavorativi.</p>
+  <p>Scrivimi per email, anche con foto di documenti o errori. Rispondo entro un giorno lavorativo.</p>
   <div class="cta-row mt-1">{btn_wa()}</div>
 </div>
 </div></section>'''
@@ -311,7 +311,7 @@ def attiva():
     <div class="step"><div><h3>Ricevi le credenziali</h3><p>Entro 24 ore dal bonifico ti arrivano via email.</p></div></div>
     <div class="step"><div><h3>Carica i documenti</h3><p>Nell'area clienti trovi la lista precisa per la tua pratica.</p></div></div>
   </div>
-  <p class="mt-2">Domande? {btn_wa("Scrivimi su WhatsApp")}</p>
+  <p class="mt-2">Domande? {btn_mail()}</p>
 </div></div></section>'''
     scripts = '''<script>
 (function(){var q=new URLSearchParams(location.search),a=q.get('azienda');if(a){document.getElementById('accetta-azienda').textContent=a;document.getElementById('accetta-subtitle').textContent='Grazie, '+a+'! Procedi con il bonifico per attivare il servizio.'}})();

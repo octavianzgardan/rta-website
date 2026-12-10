@@ -40,7 +40,7 @@ def _passi():
       <div class="step"><div><h3>Calcoli il prezzo online</h3><p>Cinque domande, confermi l'email e vedi subito attivazione e canone, tutto compreso.</p></div></div>
       <div class="step"><div><h3>Firmi il contratto online</h3><p>Niente carta: leggi, firmi con un codice via email e mi mandi i documenti dall'area clienti.</p></div></div>
       <div class="step"><div><h3>Presento io la pratica</h3><p>Domanda all'Albo, nomina come Responsabile Tecnico, codici EER e mezzi. Ti avviso quando la Sezione regionale decide.</p></div></div>
-      <div class="step"><div><h3>Ti seguo ogni mese</h3><p>Scadenze, avvisi normativi, RENTRI e FIR digitale. Rispondo su WhatsApp in giornata.</p></div></div>
+      <div class="step"><div><h3>Ti seguo ogni mese</h3><p>Scadenze, avvisi normativi, RENTRI e FIR digitale. Rispondo entro un giorno lavorativo.</p></div></div>
     </div>'''
 
 def regione(slug):
@@ -85,7 +85,7 @@ def citta(slug):
         ("Trasporto solo i rifiuti che produco io: mi serve l'RT?",
          "Di solito no: chi trasporta solo i propri rifiuti si iscrive in Categoria 2-bis, che non richiede il Responsabile Tecnico. Se hai dubbi sul tuo caso, scrivimi e lo verifichiamo."),
         (f"Vieni anche a {nome}?",
-         f"Sì, in {rnome} posso venire in sede quando serve. Per tutto il resto lavoriamo online e su WhatsApp, con risposta in giornata."),
+         f"Sì, in {rnome} posso venire in sede su richiesta. Per tutto il resto lavoriamo online e per email, con risposta entro un giorno lavorativo."),
     ]
     vicine = "".join(f'<a href="/responsabile-tecnico/{c}/">{CITTA[c][0]}</a> · ' for c in REGIONI[reg]["citta"] if c != slug).rstrip(" · ")
     b = page_hero(items, f"Responsabile Tecnico Ambientale a {nome}",
@@ -176,7 +176,7 @@ PRESTANOME_FAQ = [
     ("Rischio di restare senza RT durante il cambio?",
      "No, se coordiniamo le date: prima preparo la nomina, poi il vecchio incarico si chiude. Se invece è il tuo RT a lasciare, hai 30 giorni per comunicarlo all'Albo e 90 per nominarne uno nuovo."),
     ("Cosa cambia con te?",
-     "Ti seguo davvero: controllo mezzi, codici EER e impianti, ti avviso delle scadenze e lascio traccia di tutto nella tua area clienti online. Rispondo su WhatsApp in giornata."),
+     "Ti seguo davvero: controllo mezzi, codici EER e impianti, ti avviso delle scadenze e lascio traccia di tutto nella tua area clienti online. Rispondo entro un giorno lavorativo."),
     ("Devo rifare l'iscrizione?",
      "No. L'iscrizione resta la stessa: cambia solo il nominativo del Responsabile Tecnico."),
 ]
@@ -198,7 +198,7 @@ def prestanome():
   <div><h2 class="t">Come si cambia</h2>
     <div class="steps">
       <div class="step"><div><h3>Mi scrivi</h3><p>Ragione sociale e categorie: controllo la tua iscrizione.</p></div></div>
-      <div class="step"><div><h3>Calcoli il prezzo</h3><p>Online o su WhatsApp, prima di decidere.</p></div></div>
+      <div class="step"><div><h3>Calcoli il prezzo</h3><p>Online in 2 minuti, prima di decidere.</p></div></div>
       <div class="step"><div><h3>Preparo la nomina</h3><p>Intercalare RT da firmare e dichiarazione di compatibilità: le preparo io.</p></div></div>
       <div class="step"><div><h3>Facciamo il punto</h3><p>Controllo mezzi, codici EER, scadenze e RENTRI, e ti dico cosa sistemare.</p></div></div>
     </div>

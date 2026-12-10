@@ -140,7 +140,7 @@ def article_page(slug, tag, title, desc, date, content):
     <div class="author-box"><img src="/assets/octavian-zgardan.jpg" alt="Octavian Zgardan" width="58" height="58" loading="lazy"><p><strong>Octavian Zgardan</strong> è Responsabile Tecnico iscritto all'Albo Nazionale Gestori Ambientali (Cat. 1, 4, 5). Segue imprese di trasporto rifiuti su Albo, RENTRI e FIR digitale. <a href="/chi-sono/">Chi sono</a>.</p></div>
   </article>
   <aside class="article-side">
-    <div class="side-cta"><h3>Hai un dubbio sulla tua situazione?</h3><p>Scrivimi su WhatsApp: rispondo in giornata, la prima risposta è gratis.</p>{btn_wa("WhatsApp", "Ciao Octavian, ho letto la guida «" + title + "» e ho una domanda: ", "btn-block")}{btn_call(None, "btn-block")}</div>
+    <div class="side-cta"><h3>Hai un dubbio sulla tua situazione?</h3><p>Scrivimi per email: rispondo entro un giorno lavorativo, la prima risposta è gratis.</p>{btn_mail("Scrivimi una email", "Ciao Octavian, ho letto la guida «" + title + "» e ho una domanda: ", "btn-block")}{btn_call(None, "btn-block")}</div>
     <a class="card" href="/preventivo/"><h3>Preventivo gratuito</h3><p>Rispondi a 5 domande e vedi subito il prezzo, tutto compreso.</p><span class="more">Calcolalo →</span></a>
   </aside>
 </div></section>

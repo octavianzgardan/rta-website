@@ -20,11 +20,27 @@ ICON_WA = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path
 ICON_TEL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>'
 LOGO = '<svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 19.3L5.71 21l1-1.3A4.49 4.49 0 008 20c4 0 4-2 8-2s4 2 8 2v-2c-4 0-4-2-8-2-1.17 0-2.09.17-2.88.36C14.08 12.82 17.41 10.34 21 9.14L17 8z"/></svg>'
 
-def btn_wa(label="Scrivimi su WhatsApp", text=None, cls=""):
-    return f'<a class="btn btn-wa {cls}" href="{wa(text) if text else wa()}" target="_blank" rel="noopener">{ICON_WA}{label}</a>'
+ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.24l-8 5-8-5V6l8 5 8-5v2.24z"/></svg>'
+
+def mailto(text=None, subject="Richiesta dal sito"):
+    body = text or "Ciao Octavian, ti scrivo dal sito. "
+    return f"mailto:{EMAIL}?subject={quote(subject)}&body={quote(body)}"
+
+def btn_mail(label="Scrivimi una email", text=None, cls=""):
+    return f'<a class="btn btn-ghost {cls}" href="{mailto(text)}">{ICON_MAIL}{label}</a>'
+
+def btn_price(label="Calcola il prezzo in 2 minuti", cls=""):
+    # Azione principale del sito: il questionario di RTA Hub con prezzo immediato
+    return f'<a class="btn btn-call {cls}" href="{PREVENTIVO_URL}">{label} →</a>'
+
+def btn_wa(label="Scrivimi una email", text=None, cls=""):
+    # Il contatto diretto è via email (niente WhatsApp sul sito). Nome mantenuto per compatibilità.
+    label = {"Scrivimi su WhatsApp": "Scrivimi una email", "WhatsApp": "Scrivimi una email",
+             "Preferisco scrivere su WhatsApp": "Preferisco scrivere una email"}.get(label, label)
+    return btn_mail(label, text, cls)
 
 def btn_call(label=None, cls=""):
-    # Contatto solo via WhatsApp (Octavian è a lezione di giorno): niente pulsanti "Chiama"
+    # Niente pulsanti "Chiama": Octavian è a lezione di giorno
     return ""
 
 NAV = [
@@ -42,13 +58,13 @@ def header(path):
         f'<a href="{u}"{" aria-current=page" if path.startswith(u) else ""}>{t}</a>' for u, t in NAV)
     return f'''<div class="topbar"><div class="wrap">
   <a class="tb-alert" href="/iscrizione-albo-gestori-ambientali/">Devi iscriverti all'Albo Gestori Ambientali? Ti seguo dall'inizio →</a>
-  <span>WhatsApp: <a href="{wa()}" target="_blank" rel="noopener">{PHONE}</a> · risposta in giornata · <a href="/area-clienti/" rel="nofollow">Area clienti</a></span>
+  <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/area-clienti/" rel="nofollow">Area clienti</a></span>
 </div></div>
 <header class="site"><div class="wrap">
   <a class="brand" href="/"><span class="brand-logo">{LOGO}</span><span><span class="brand-name">Octavian Zgardan</span><br><span class="brand-role">Responsabile Tecnico Ambientale</span></span></a>
   <nav class="main" aria-label="Menu principale">{links}<a href="/contatti/">Contatti</a></nav>
   <div class="nav-cta">
-    <a class="btn btn-wa btn-sm btn-sm-hide" href="{wa()}" target="_blank" rel="noopener">{ICON_WA}WhatsApp {PHONE}</a>
+    <a class="btn btn-call btn-sm btn-sm-hide" href="{PREVENTIVO_URL}">Calcola il prezzo</a>
     <button class="menu-btn" aria-expanded="false" aria-label="Apri il menu">Menu</button>
   </div>
 </div></header>'''
@@ -59,7 +75,7 @@ def footer():
     <div>
       <h4>Octavian Zgardan</h4>
       <p>Responsabile Tecnico Ambientale iscritto all'Albo Nazionale Gestori Ambientali, Cat. 1, 4 e 5, classe F. Iscrizioni all'Albo, RENTRI e FIR digitale per imprese di trasporto rifiuti in tutta Italia.</p>
-      <p class="mt-1"><a href="{wa()}" target="_blank" rel="noopener">WhatsApp {PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <p class="mt-1"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
     </div>
     <div><h4>Servizi</h4>
       <a href="/iscrizione-albo-gestori-ambientali/">Iscrizione all'Albo</a>
@@ -91,7 +107,7 @@ def footer():
   </div>
   <div class="legal"><span>© 2026 Octavian Zgardan · Responsabile Tecnico Ambientale · Regime forfettario</span><span>Aggiornato il {UPDATED_IT}</span></div>
 </div></footer>
-<div class="mobile-bar">{btn_wa("Scrivimi su WhatsApp · " + PHONE)}</div>
+<div class="mobile-bar">{btn_price()}</div>
 <div id="cookie-banner" role="dialog" aria-label="Cookie"><span>Uso solo cookie tecnici e Google Fonts per i caratteri. Dettagli nella <a href="/privacy/">privacy</a>.</span><span><button class="acc" data-v="1">Ok, chiaro</button></span></div>'''
 
 def breadcrumb_schema(items):
@@ -159,9 +175,9 @@ def cta_band(title="Vuoi sapere se la tua posizione all'Albo è in regola?",
              wa_text="Ciao Octavian, vorrei il check-up gratuito della mia posizione all'Albo. La mia azienda è: "):
     return f'''<section class="s tight"><div class="wrap"><div class="cta-band">
   <div><h2>{title}</h2><p>{text}</p></div>
-  <div class="cta-row">{btn_wa("Chiedi il check-up", wa_text)}{btn_call()}</div>
+  <div class="cta-row">{btn_price()}{btn_mail("Chiedi il check-up", wa_text)}</div>
 </div></div></section>'''
 
 def page_hero(items, h1, lead, ctas=True, wa_text=None):
-    c = f'<div class="cta-row">{btn_wa(text=wa_text) if wa_text else btn_wa()}{btn_call()}</div>' if ctas else ""
+    c = f'<div class="cta-row">{btn_price()}{btn_mail("Preferisci scrivermi?", wa_text)}</div>' if ctas else ""
     return f'''<section class="page-hero"><div class="wrap">{crumbs(items)}<h1>{h1}</h1><p>{lead}</p>{c}</div></section>'''

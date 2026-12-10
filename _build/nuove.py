@@ -3,7 +3,7 @@ from layout import *
 
 HOME_FAQ = [
     ("Devo iscrivermi all'Albo: da dove parto?",
-     "Da un messaggio su WhatsApp. Mi racconti la tua attività e ti dico categoria e classe giuste, cosa ti serve (PEC, firma digitale, mezzi, capacità finanziaria) e quanto costa in tutto, oneri pubblici compresi. Poi preparo e presento io la domanda e divento il tuo Responsabile Tecnico."),
+     "Dal <a href=\"/preventivo/\">preventivo online</a> o da una email. Mi racconti la tua attività e ti dico categoria e classe giuste, cosa ti serve (PEC, firma digitale, mezzi, capacità finanziaria) e quanto costa in tutto, oneri pubblici compresi. Poi preparo e presento io la domanda e divento il tuo Responsabile Tecnico."),
     ("Quanto tempo ci vuole per iscriversi?",
      "La preparazione dipende da quanto velocemente raccogliamo i documenti: di solito pochi giorni. Poi decide la Sezione regionale dell'Albo nelle sue sedute, indicativamente qualche settimana. Non ti prometto tempi che non dipendono da me."),
     ("Quanto costa?",
@@ -27,17 +27,17 @@ def home():
     <span class="kicker"><span class="dot"></span>Responsabile Tecnico iscritto all'Albo Nazionale Gestori Ambientali</span>
     <h1>Devi iscriverti all'Albo Gestori Ambientali? <em>Ti seguo dalla domanda al primo trasporto.</em></h1>
     <p class="lead">Per chi inizia a trasportare rifiuti per conto di altri: autospurghi, traslochi e sgomberi, edilizia, ditte di trasporto. Preparo e presento io la domanda, scelgo con te categoria e codici giusti e divento il tuo Responsabile Tecnico. Tu pensi a lavorare.</p>
-    <div class="cta-row">{btn_call()}{btn_wa(text="Ciao Octavian, devo iscrivermi all'Albo Gestori Ambientali. La mia attività è: ")}</div>
+    <div class="cta-row">{btn_price()}{btn_mail("Preferisci scrivermi?", "Ciao Octavian, devo iscrivermi all'Albo Gestori Ambientali. La mia attività è: ")}</div>
     <ul class="hero-points">
       <li>Preventivo scritto e gratuito, in giornata</li>
       <li>Oneri pubblici dell'Albo indicati voce per voce</li>
-      <li>Rispondo io, direttamente su WhatsApp</li>
+      <li>Un solo referente: rispondo io, entro un giorno lavorativo</li>
     </ul>
   </div>
   <div class="hero-card">
     <div class="hc-photo"><img src="/assets/octavian-zgardan.jpg" alt="Octavian Zgardan, Responsabile Tecnico Ambientale" width="64" height="64"><div><div class="hc-name">Octavian Zgardan</div><div class="hc-role">Responsabile Tecnico Ambientale · Parma e Milano</div></div></div>
     <div class="hc-price"><span>Prima iscrizione all'Albo</span><strong style="font-size:1.35rem">Dalla domanda al primo FIR</strong> <span>Categoria, mezzi, codici EER, RT, RENTRI: un solo referente.</span></div>
-    <a class="btn btn-wa btn-block" href="{wa()}" target="_blank" rel="noopener">{ICON_WA}WhatsApp {PHONE}</a>
+    {btn_price("Calcola il prezzo", "btn-block")}
     <a class="btn btn-ghost btn-block" href="/iscrizione-albo-gestori-ambientali/">Come funziona l'iscrizione</a>
     <small>Preventivo gratuito, senza impegno.</small>
   </div>
@@ -57,7 +57,7 @@ def home():
     <div class="card"><div class="ico">📝</div><h3>3. Presento io la domanda</h3><p>Compilo tutto sul portale dell'Albo, con l'RT già incluso e i codici EER scelti per i lavori che farai davvero.</p></div>
     <div class="card"><div class="ico">🚛</div><h3>4. Parti in regola</h3><p>Dopo la delibera: iscrizione RENTRI, FIR digitale configurato, primo formulario fatto insieme.</p></div>
   </div>
-  <div class="cta-row mt-2"><a class="btn btn-gold" href="/iscrizione-albo-gestori-ambientali/">Tutto sull'iscrizione all'Albo</a>{btn_wa("Chiedimi un preventivo", "Ciao Octavian, vorrei un preventivo per l'iscrizione all'Albo. Trasporterò: , con mezzi n.: ")}</div>
+  <div class="cta-row mt-2"><a class="btn btn-gold" href="/iscrizione-albo-gestori-ambientali/">Tutto sull'iscrizione all'Albo</a>{btn_price("Calcola il prezzo")}</div>
 </div></section>
 
 <section class="s white"><div class="wrap">
@@ -96,7 +96,7 @@ def home():
     </ul>
   </div>
   <div class="card"><h3>Cosa ti prometto</h3><ul class="check-list mt-1">
-      <li>Risposta su WhatsApp in giornata nei giorni lavorativi</li>
+      <li>Risposta entro un giorno lavorativo</li>
       <li>Preventivo scritto prima di iniziare, oneri pubblici separati</li>
       <li>Se una pratica viene respinta per un mio errore, la ripresento senza costi</li>
       <li>Disdetta con 60 giorni di preavviso</li></ul>
@@ -171,7 +171,7 @@ def iscrizione():
 <section class="s"><div class="wrap">
   <h2 class="t">Come funziona, passo per passo</h2>
   <div class="steps mt-2">
-    <div class="step"><div><h3>Primo contatto su WhatsApp (gratis)</h3><p>Che rifiuti trasporterai, per chi, con quali mezzi. Ti dico categoria, classe e cosa ti manca, e ti mando il preventivo scritto con gli oneri pubblici voce per voce.</p></div></div>
+    <div class="step"><div><h3>Preventivo online o email (gratis)</h3><p>Che rifiuti trasporterai, per chi, con quali mezzi. Ti dico categoria, classe e cosa ti manca, e ti mando il preventivo scritto con gli oneri pubblici voce per voce.</p></div></div>
     <div class="step"><div><h3>Prepariamo i requisiti</h3><p>PEC aziendale, firma digitale del legale rappresentante, capacità finanziaria, libretti dei mezzi. Se manca qualcosa ti dico come procurarlo.</p></div></div>
     <div class="step"><div><h3>Scegliamo i codici EER</h3><p>Li scegliamo in base ai lavori che farai davvero, anche nei prossimi mesi: così eviti una variazione a pagamento dopo poche settimane.</p></div></div>
     <div class="step"><div><h3>Presento io la domanda</h3><p>Compilo la domanda sul portale dell'Albo con tutti gli allegati, l'attestazione di idoneità dei mezzi e la mia nomina come Responsabile Tecnico.</p></div></div>
@@ -248,7 +248,7 @@ def cambio_rt():
   <div>
     <h2 class="t">Come funziona il cambio</h2>
     <div class="steps">
-      <div class="step"><div><h3>Mi scrivi su WhatsApp</h3><p>Ragione sociale e categorie. Controllo la tua iscrizione e ti mando il preventivo scritto.</p></div></div>
+      <div class="step"><div><h3>Mi scrivi</h3><p>Ragione sociale e categorie, per email o dal preventivo online. Controllo la tua iscrizione e ti mando il preventivo scritto.</p></div></div>
       <div class="step"><div><h3>Documenti pronti in 48 ore</h3><p>Ti preparo l'intercalare RT da firmare e la dichiarazione di compatibilità.</p></div></div>
       <div class="step"><div><h3>Presento la variazione</h3><p>La nomina va all'Albo; ti avviso quando la Sezione la approva.</p></div></div>
       <div class="step"><div><h3>Facciamo il punto</h3><p>Controllo mezzi, codici EER, scadenze e RENTRI, e ti dico se c'è qualcosa da sistemare.</p></div></div>
