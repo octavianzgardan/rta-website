@@ -9,7 +9,7 @@ EMAIL = "octavian@responsabiletecnicoambientale.it"
 # Client area on RTA Hub (area. subdomain points to the Vercel project; its home is the Area clienti page)
 AREA_URL = "https://area.responsabiletecnicoambientale.it"
 # RTA Hub quote questionnaire (Account → Link del questionario). The price is shown after an email code.
-PREVENTIVO_URL = ""
+PREVENTIVO_URL = "https://area.responsabiletecnicoambientale.it/preventivo/24c53aa99a2b7f16bb8e5e2c"
 UPDATED = "2026-10-26"
 UPDATED_IT = "26 ottobre 2026"
 
