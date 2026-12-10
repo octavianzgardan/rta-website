@@ -324,52 +324,20 @@ def privacy():
                 "Informativa privacy del sito responsabiletecnicoambientale.it.", b)
 
 def area_clienti():
-    b = '''<section class="s"><div class="wrap narrow">
-<div id="portal-login" class="card" style="max-width:420px;margin:0 auto">
+    # The real client area lives on RTA Hub: deadlines, notices, documents, payments (access by email link)
+    b = f'''<section class="s"><div class="wrap narrow">
+<div class="card" style="max-width:460px;margin:0 auto">
   <h1 style="font-size:1.5rem">Area clienti</h1>
-  <p class="muted mt-1">Inserisci la password che ti ho inviato.</p>
-  <div class="qr-field mt-1"><label for="portal-pwd">Password</label><input type="password" id="portal-pwd" onkeydown="if(event.key==='Enter')portalLogin()"></div>
-  <button class="btn btn-call btn-block" onclick="portalLogin()">Accedi</button>
-  <p id="portal-err" class="small" style="color:var(--red);margin-top:8px"></p>
+  <p class="muted mt-1">Scadenze, avvisi e documenti della tua azienda, sempre aggiornati. Scrivi l'email della tua azienda e ricevi subito il link di accesso: non serve password.</p>
+  <a class="btn btn-call btn-block mt-2" href="{AREA_URL}">Entra nella tua area</a>
 </div>
-<div id="portal-dashboard" style="display:none">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1 style="font-size:1.6rem">Area clienti</h1><button class="btn btn-ghost btn-sm" onclick="portalLogout()">Esci</button></div>
-  <div class="card mt-2"><h3>Hai una domanda o un problema?</h3><p>Scrivimi su WhatsApp, anche con foto di documenti o errori. Rispondo in giornata nei giorni lavorativi.</p>
-  <div class="cta-row mt-1">WA_BTN TEL_BTN</div></div>
-  <h2 class="t mt-3" style="font-size:1.3rem">Aggiornamenti — ottobre 2026</h2>
-  <div class="grid">
-    <div class="card"><span class="badge">RENTRI</span><h3>Dal 15 settembre 2026 solo FIR digitale</h3><p>Ogni trasporto deve viaggiare con il FIR digitale emesso tramite RENTRI. Se hai problemi a emettere un formulario o un errore sul portale, scrivimi subito.</p></div>
-    <div class="card"><span class="badge">Responsabili Tecnici</span><h3>Delibera n. 6/2025 in vigore dal 2 gennaio 2026</h3><p>Nuovi requisiti e verifiche per i Responsabili Tecnici. Per te non cambia nulla: aggiorno io la mia posizione e ti avviso se ci sono implicazioni per la tua iscrizione.</p></div>
-    <div class="card"><span class="badge">Categoria 5</span><h3>GPS sui mezzi per rifiuti pericolosi</h3><p>I veicoli in Categoria 5 devono essere dotati di geolocalizzazione. Se ne hai uno senza GPS, avvisami.</p></div>
-    <div class="card"><span class="badge">Scadenza</span><h3>Diritto annuale Albo entro il 30 aprile</h3><p>Ogni anno ti mando io importo e istruzioni a inizio aprile.</p></div>
-  </div>
-  <h2 class="t mt-3" style="font-size:1.3rem">Pratiche: carica i documenti</h2>
-  <p class="muted">Hai 30 giorni dall'evento per comunicare qualsiasi variazione. Prima di ogni pratica verifica che la PEC aziendale sia attiva.</p>
-  <div class="grid g2 mt-1">
-    <div class="card"><h3>Prima iscrizione all'Albo</h3><ul class="check-list mt-1"><li>Documento d'identità del legale rappresentante</li><li>Dichiarazione requisiti minimi personale e mezzi</li><li>Autocertificazioni antimafia (Allegati A e B) e casellario</li><li>Libretto di ogni mezzo</li><li>Licenza conto proprio (mezzi oltre 6 t)</li><li>Affidamento bancario o ultima dichiarazione IVA</li></ul>
-      <a class="btn btn-ghost btn-sm mt-1" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdbwydzfNr6flCUeDklcK5Hyy9Fr-z2wdGbI87H53QFJha1Jg/viewform">Carica i documenti →</a></div>
-    <div class="card"><h3>Cambio Responsabile Tecnico</h3><ul class="check-list mt-1"><li>Documento d'identità del legale rappresentante</li><li>Intercalare RT firmato (ti mando il modello)</li><li>Dichiarazione di compatibilità (la preparo io)</li></ul>
-      <a class="btn btn-ghost btn-sm mt-1" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSe2j1yUgl79_FA1lWUfPtLzmE9E3-5jaFxdCJGpr8Dx-pxwNg/viewform">Carica i documenti →</a></div>
-    <div class="card"><h3>Aggiunta o rimozione mezzi</h3><ul class="check-list mt-1"><li>Libretto del mezzo</li><li>Contratto di leasing o noleggio, se non è di proprietà</li><li>Licenza conto proprio (oltre 6 t)</li><li>Capacità finanziaria aggiornata, se serve</li></ul>
-      <a class="btn btn-ghost btn-sm mt-1" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdCjPA1ER3mVr4BQkSJjNnCGM5rgs_7nuRhUV7A5vKFptIvgQ/viewform">Carica i documenti →</a></div>
-    <div class="card"><h3>Nuovi codici EER</h3><ul class="check-list mt-1"><li>Elenco dei codici da aggiungere</li><li>Libretti dei mezzi che li trasporteranno</li></ul>
-      <a class="btn btn-ghost btn-sm mt-1" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSe-eWryIStSMhcgq7uakQCWG8uajYSXn-opAq1uAqTnjRRF3g/viewform">Carica i documenti →</a></div>
-  </div>
-  <h2 class="t mt-3" style="font-size:1.3rem">Servizi aggiuntivi</h2>
-  <div class="grid g2"><div class="card"><h3>Gestione FIR per tuo conto</h3><p>Emissione, firma e trasmissione dei FIR digitali, registro aggiornato. A formulario o forfait mensile: chiedimi il preventivo.</p></div>
-  <div class="card"><h3>Configurazione RENTRI</h3><p>Deleghe, firma, app sul telefono e primo FIR insieme. Prezzo su richiesta.</p></div></div>
+<div class="card mt-2" style="max-width:460px;margin-left:auto;margin-right:auto">
+  <h3>Hai una domanda o un problema?</h3>
+  <p>Scrivimi su WhatsApp, anche con foto di documenti o errori. Rispondo in giornata nei giorni lavorativi.</p>
+  <div class="cta-row mt-1">{btn_wa()}</div>
 </div>
-</div></section>'''.replace("WA_BTN", btn_wa()).replace("TEL_BTN", btn_call())
-    scripts = '''<script>
-var PORTAL_PASS_HASH='1b5a40e80961d12ae7be9146a64cf28617c47b4a7cbfb62e98fe7efa3911eb80';
-async function hashPwd(p){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
-async function portalLogin(){var h=await hashPwd(document.getElementById('portal-pwd').value);
- if(h===PORTAL_PASS_HASH){document.getElementById('portal-login').style.display='none';document.getElementById('portal-dashboard').style.display='block';try{sessionStorage.setItem('rta-portal','1')}catch(e){}}
- else document.getElementById('portal-err').textContent='Password errata. Riprova.'}
-function portalLogout(){try{sessionStorage.removeItem('rta-portal')}catch(e){}location.reload()}
-try{if(sessionStorage.getItem('rta-portal')==='1'){document.getElementById('portal-login').style.display='none';document.getElementById('portal-dashboard').style.display='block'}}catch(e){}
-</script>'''
-    return page("/area-clienti/", "Area clienti | Octavian Zgardan", "Area riservata ai clienti.", b, noindex=True, scripts=scripts)
+</div></section>'''
+    return page("/area-clienti/", "Area clienti | Octavian Zgardan", "Area riservata ai clienti.", b, noindex=True)
 
 def attiva():
     b = f'''<section class="s"><div class="wrap narrow">

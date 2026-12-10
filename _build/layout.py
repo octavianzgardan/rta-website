@@ -6,6 +6,8 @@ SITE = "https://responsabiletecnicoambientale.it"
 PHONE = "347 291 5487"
 TEL = "+393472915487"
 EMAIL = "octavian@responsabiletecnicoambientale.it"
+# Client area on RTA Hub (switch to https://area.responsabiletecnicoambientale.it once the subdomain is live)
+AREA_URL = "https://rta-hub.vercel.app/area"
 UPDATED = "2026-10-26"
 UPDATED_IT = "26 ottobre 2026"
 
@@ -38,7 +40,7 @@ def header(path):
         f'<a href="{u}"{" aria-current=page" if path.startswith(u) else ""}>{t}</a>' for u, t in NAV)
     return f'''<div class="topbar"><div class="wrap">
   <a class="tb-alert" href="/iscrizione-albo-gestori-ambientali/">Devi iscriverti all'Albo Gestori Ambientali? Ti seguo dall'inizio →</a>
-  <span>WhatsApp: <a href="{wa()}" target="_blank" rel="noopener">{PHONE}</a> · risposta in giornata</span>
+  <span>WhatsApp: <a href="{wa()}" target="_blank" rel="noopener">{PHONE}</a> · risposta in giornata · <a href="/area-clienti/" rel="nofollow">Area clienti</a></span>
 </div></div>
 <header class="site"><div class="wrap">
   <a class="brand" href="/"><span class="brand-logo">{LOGO}</span><span><span class="brand-name">Octavian Zgardan</span><br><span class="brand-role">Responsabile Tecnico Ambientale</span></span></a>
