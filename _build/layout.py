@@ -31,7 +31,7 @@ def btn_mail(label="Scrivimi una email", text=None, cls=""):
 
 def btn_price(label="Calcola il prezzo in 2 minuti", cls=""):
     # Azione principale del sito: il questionario di RTA Hub con prezzo immediato
-    return f'<a class="btn btn-call {cls}" href="{PREVENTIVO_URL}">{label} →</a>'
+    return f'<a class="btn btn-gold {cls}" href="{PREVENTIVO_URL}">{label} →</a>'
 
 def btn_wa(label="Scrivimi una email", text=None, cls=""):
     # Il contatto diretto è via email (niente WhatsApp sul sito). Nome mantenuto per compatibilità.
@@ -64,7 +64,7 @@ def header(path):
   <a class="brand" href="/"><span class="brand-logo">{LOGO}</span><span><span class="brand-name">Octavian Zgardan</span><br><span class="brand-role">Responsabile Tecnico Ambientale</span></span></a>
   <nav class="main" aria-label="Menu principale">{links}<a href="/contatti/">Contatti</a></nav>
   <div class="nav-cta">
-    <a class="btn btn-call btn-sm btn-sm-hide" href="{PREVENTIVO_URL}">Calcola il prezzo</a>
+    <a class="btn btn-gold btn-sm btn-sm-hide" href="{PREVENTIVO_URL}">Calcola il prezzo</a>
     <button class="menu-btn" aria-expanded="false" aria-label="Apri il menu">Menu</button>
   </div>
 </div></header>'''

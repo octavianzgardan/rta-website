@@ -187,7 +187,7 @@ def chi_sono():
 </div></section>
 '''
     person = {"@context": "https://schema.org", "@type": "Person", "name": "Octavian Zgardan", "jobTitle": "Responsabile Tecnico Ambientale",
-              "image": SITE + "/assets/octavian-zgardan.jpg", "telephone": "+39 347 291 5487", "email": EMAIL, "url": SITE + "/chi-sono/"}
+              "image": SITE + "/assets/octavian-zgardan.jpg", "email": EMAIL, "url": SITE + "/chi-sono/"}
     return page("/chi-sono/", "Octavian Zgardan, Responsabile Tecnico Ambientale | Chi sono",
                 "Octavian Zgardan, Responsabile Tecnico Ambientale iscritto all'Albo Gestori Ambientali Cat. 1, 4 e 5 dal 2024, Transport Manager a Parma. Segue personalmente ogni cliente.",
                 b, [breadcrumb_schema(items), person])
@@ -240,7 +240,7 @@ def preventivo():
   <div class="card">
     <h2 style="font-size:1.4rem">Calcola il prezzo adesso</h2>
     <ul style="list-style:none;padding:0;margin:0">{righe}</ul>
-    <a class="btn btn-call btn-block mt-2" href="{PREVENTIVO_URL}">Calcola il prezzo →</a>
+    <a class="btn btn-gold btn-block mt-2" href="{PREVENTIVO_URL}">Calcola il prezzo →</a>
     <p class="small muted mt-1">Non paghi nulla adesso: prima ricevi il contratto da leggere e firmare. Casi particolari (rifiuti pericolosi, più categorie, tanti mezzi)? Il questionario ti propone una breve chiamata.</p>
     <div class="mt-1">{btn_mail("Preferisco scrivere una email", "Ciao Octavian, vorrei un preventivo per il Responsabile Tecnico. ", "btn-sm")}</div>
   </div>
@@ -259,7 +259,7 @@ def preventivo():
 def privacy():
     b = page_hero([("Home", "/"), ("Privacy", "/privacy/")], "Privacy policy", "Ultimo aggiornamento: ottobre 2026", False) + f'''
 <section class="s"><div class="wrap narrow prose">
-<h2>Titolare del trattamento</h2><p>Octavian Zgardan, Responsabile Tecnico Ambientale — {EMAIL} — tel. {PHONE}.</p>
+<h2>Titolare del trattamento</h2><p>Octavian Zgardan, Responsabile Tecnico Ambientale — {EMAIL}.</p>
 <h2>Dati raccolti e finalità</h2>
 <ul><li><strong>Questionario preventivo</strong> (P.IVA, email, cellulare, dati dell'impresa e risposte al questionario): usati solo per inviarti il preventivo e ricontattarti su tua richiesta. Base giuridica: misure precontrattuali. Il questionario è gestito con RTA Hub, il mio gestionale (fornitori: Vercel per l'hosting, Supabase per il database, Resend per le email).</li>
 <li><strong>Messaggi WhatsApp ed email</strong> che mi invii: usati per rispondere alla tua richiesta e, se diventi cliente, per gestire l'incarico.</li>

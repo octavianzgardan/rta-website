@@ -137,7 +137,7 @@ def home():
         "@context": "https://schema.org", "@type": "ProfessionalService",
         "name": "Octavian Zgardan — Responsabile Tecnico Ambientale",
         "url": SITE + "/", "image": SITE + "/assets/octavian-zgardan.jpg",
-        "telephone": "+39 347 291 5487", "email": EMAIL,
+        "email": EMAIL,
         "description": "Iscrizione all'Albo Nazionale Gestori Ambientali e Responsabile Tecnico esterno (Cat. 1, 4, 5) per imprese di trasporto rifiuti. RENTRI e FIR digitale.",
         "areaServed": {"@type": "Country", "name": "Italia"},
         "address": {"@type": "PostalAddress", "addressLocality": "Parma", "addressRegion": "PR", "addressCountry": "IT"},
@@ -145,7 +145,7 @@ def home():
         "knowsAbout": ["Albo Nazionale Gestori Ambientali", "Iscrizione Categoria 4", "RENTRI", "FIR digitale", "Responsabile Tecnico"],
     }
     return page("/", "Iscrizione Albo Gestori Ambientali e Responsabile Tecnico esterno | Octavian Zgardan",
-                "Devi iscriverti all'Albo Gestori Ambientali per trasportare rifiuti? Preparo la domanda, scelgo con te categoria e codici EER e divento il tuo RT. Preventivo gratuito: 347 291 5487.",
+                "Devi iscriverti all'Albo Gestori Ambientali per trasportare rifiuti? Preparo la domanda, scelgo con te categoria e codici EER e divento il tuo RT. Preventivo online gratuito, prezzo in 2 minuti.",
                 b, [schema, faq_schema(HOME_FAQ)])
 
 ISCR_FAQ = [
@@ -259,7 +259,7 @@ def cambio_rt():
 {cta_band("Vuoi cambiare RT?", "Scrivimi: ti rispondo in giornata e ti dico come facciamo, senza impegno.", "Ciao Octavian, vorrei cambiare Responsabile Tecnico. La ditta è: ")}
 '''
     return page("/cambio-responsabile-tecnico/", "Cambio Responsabile Tecnico Albo Gestori Ambientali | Per scelta o se il tuo RT lascia",
-                "Vuoi un Responsabile Tecnico che risponde davvero, o il tuo RT ha lasciato l'incarico? Cambio RT con variazione all'Albo, pratica preparata da me. Tel. 347 291 5487.",
+                "Vuoi un Responsabile Tecnico che risponde davvero, o il tuo RT ha lasciato l'incarico? Cambio RT con variazione all'Albo, pratica preparata da me. Preventivo online gratuito.",
                 b, [breadcrumb_schema(items), faq_schema(CAMBIO_FAQ)])
 
 EDIL_FAQ = [
