@@ -218,77 +218,31 @@ def contatti():
     <div class="mt-1">{btn_wa("Richiedi il check-up", "Ciao Octavian, vorrei il check-up gratuito della mia posizione all'Albo. Ragione sociale: ", "btn-block")}</div>
   </div>
 </div></section>
-<section class="s white tight"><div class="wrap center"><p>Preferisci un preventivo automatico? <a href="/preventivo/">Calcolalo in un minuto</a>.</p></div></section>
+<section class="s white tight"><div class="wrap center"><p>Vuoi sapere subito quanto costa? <a href="/preventivo/">Calcola il prezzo in 2 minuti</a>.</p></div></section>
 '''
     return page("/contatti/", "Contatti e check-up gratuito Albo Gestori Ambientali | Octavian Zgardan",
                 "Contatta Octavian Zgardan, Responsabile Tecnico Ambientale: WhatsApp 347 291 5487. Check-up gratuito della tua posizione all'Albo e al RENTRI.",
                 b, [breadcrumb_schema(items)])
 
 def preventivo():
+    if not PREVENTIVO_URL:
+        raise SystemExit("PREVENTIVO_URL mancante in _build/layout.py: incolla il link del questionario di RTA Hub")
     items = [("Home", "/"), ("Preventivo", "/preventivo/")]
-    b = page_hero(items, "Richiedi il preventivo per il tuo Responsabile Tecnico",
-                  "Cinque domande e ti mando il preventivo scritto entro un giorno lavorativo. Fai prima su WhatsApp? 347 291 5487.", False) + f'''
+    passi = [
+        ("1", "Rispondi a 5 domande", "Che rifiuti trasporti, quanti mezzi, chi compila i FIR. Niente moduli lunghi."),
+        ("2", "Conferma la tua email", "Lasci P.IVA, email e cellulare e ricevi un codice: serve a mostrare il prezzo solo alle imprese vere."),
+        ("3", "Vedi subito il prezzo", "Attivazione e canone mensile, tutto compreso. Se ti va bene, ti mando il contratto da firmare online."),
+    ]
+    righe = "".join(f'<li style="display:flex;gap:12px;margin-top:14px"><span class="badge" style="flex-shrink:0;align-self:flex-start">{n}</span><span><strong>{t}</strong><br><span class="muted">{d}</span></span></li>' for n, t, d in passi)
+    b = page_hero(items, "Quanto costa il tuo Responsabile Tecnico? Scoprilo in 2 minuti",
+                  "Rispondi a poche domande e vedi subito il prezzo, tutto compreso. Gratis e senza impegno.", False) + f'''
 <section class="s"><div class="wrap split">
-  <div class="quiz-card">
-    <div class="quiz-progress"><div class="qp-dot done" id="qp1"></div><div class="qp-dot" id="qp2"></div><div class="qp-dot" id="qp3"></div><div class="qp-dot" id="qp4"></div><div class="qp-dot" id="qp5"></div></div>
-    <div class="quiz-step active" id="qs1">
-      <div class="quiz-q">Che rifiuti trasporta la tua azienda?</div>
-      <div class="quiz-hint">Determina la categoria di iscrizione all'Albo.</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="selectOpt(this,'cat','4')">Categoria 4 — rifiuti speciali non pericolosi (conto terzi)</button>
-        <button class="quiz-opt" onclick="selectOpt(this,'cat','5')">Categoria 5 — rifiuti speciali pericolosi</button>
-        <button class="quiz-opt" onclick="selectOpt(this,'cat','45')">Categorie 4 e 5 — pericolosi e non pericolosi</button>
-        <button class="quiz-opt" onclick="selectOpt(this,'cat','1')">Categoria 1 — rifiuti urbani</button>
-      </div>
-      <div class="quiz-nav"><span></span><button class="btn-quiz-next" onclick="nextStep(1)" disabled id="btn1">Avanti →</button></div>
-    </div>
-    <div class="quiz-step" id="qs2">
-      <div class="quiz-q">Quanti mezzi sono iscritti, o da iscrivere?</div>
-      <div class="quiz-hint">Conta furgoni e camion insieme.</div>
-      <div class="quiz-input-row"><input type="number" inputmode="numeric" class="quiz-num" id="inp-mezzi" min="1" max="50" placeholder="es. 2" oninput="validateNum('mezzi',this.value,'btn2')"><span class="muted">mezzi</span></div>
-      <div class="quiz-nav"><button class="btn-quiz-back" onclick="prevStep(2)">← Indietro</button><button class="btn-quiz-next" onclick="nextStep(2)" disabled id="btn2">Avanti →</button></div>
-    </div>
-    <div class="quiz-step" id="qs3">
-      <div class="quiz-q">Quante tonnellate all'anno?</div>
-      <div class="quiz-hint">È la classe di iscrizione. Se stai iniziando, scegli la classe F.</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="selectOpt(this,'tonn',500)"><strong>Classe F</strong> — fino a 3.000 t/anno</button>
-        <button class="quiz-opt" onclick="selectOpt(this,'tonn',4000)"><strong>Classe E</strong> — 3.000–6.000 t/anno</button>
-        <button class="quiz-opt" onclick="selectOpt(this,'tonn',10000)"><strong>Classe D</strong> — 6.000–15.000 t/anno</button>
-        <button class="quiz-opt" onclick="selectOpt(this,'tonn',35000)"><strong>Classe C</strong> — 15.000–60.000 t/anno</button>
-        <button class="quiz-opt" onclick="selectOpt(this,'tonn',100000)"><strong>Classe B</strong> — 60.000–200.000 t/anno</button>
-        <button class="quiz-opt" onclick="selectOpt(this,'tonn',200000)"><strong>Classe A</strong> — oltre 200.000 t/anno</button>
-      </div>
-      <div class="quiz-nav"><button class="btn-quiz-back" onclick="prevStep(3)">← Indietro</button><button class="btn-quiz-next" onclick="nextStep(3)" disabled id="btn3">Avanti →</button></div>
-    </div>
-    <div class="quiz-step" id="qs4">
-      <div class="quiz-q">Sei già iscritto all'Albo?</div>
-      <div class="quiz-hint">Se non lo sei, si aggiunge la pratica di prima iscrizione.</div>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="selectOpt(this,'albo','si')">Sì, già iscritto (serve solo l'RT)</button>
-        <button class="quiz-opt" onclick="selectOpt(this,'albo','no')">No, è la prima iscrizione</button>
-      </div>
-      <div class="quiz-nav"><button class="btn-quiz-back" onclick="prevStep(4)">← Indietro</button><button class="btn-quiz-next" onclick="nextStep(4)" disabled id="btn4">Avanti →</button></div>
-    </div>
-    <div class="quiz-step" id="qs5">
-      <div class="quiz-q">A chi mando il preventivo?</div>
-      <div class="quiz-hint">Lascia il cellulare: di solito ti scrivo su WhatsApp in giornata.</div>
-      <div class="qr-field"><label for="inp-nome">Nome e cognome *</label><input type="text" id="inp-nome" autocomplete="name" oninput="checkStep5()"></div>
-      <div class="qr-field"><label for="inp-azienda">Azienda *</label><input type="text" id="inp-azienda" autocomplete="organization" oninput="checkStep5()"></div>
-      <div class="qr-field"><label for="inp-email">Email *</label><input type="email" id="inp-email" autocomplete="email" oninput="checkStep5()"></div>
-      <div class="qr-field"><label for="inp-tel">Telefono (consigliato, per risponderti su WhatsApp)</label><input type="tel" id="inp-tel" autocomplete="tel"></div>
-      <div class="qr-field"><label for="inp-prov">Provincia *</label><input type="text" id="inp-prov" placeholder="es. Parma" oninput="checkStep5()"></div>
-      <p class="qr-consent">Uso i tuoi dati solo per inviarti questo preventivo e risponderti. <a href="/privacy/">Privacy</a>.</p>
-      <div class="quiz-nav"><button class="btn-quiz-back" onclick="prevStep(5)">← Indietro</button><button class="btn-quiz-next" onclick="sendPreventivo()" disabled id="btn5">Invia la richiesta →</button></div>
-    </div>
-    <div class="quiz-live" id="quiz-live"></div>
-    <div class="quiz-result" id="quiz-result">
-      <div class="qr-sending" id="qr-sending">Invio in corso…</div>
-      <div class="qr-success" id="qr-success"><p style="font-size:2rem">✓</p><p><strong>Richiesta inviata.</strong></p><p>Ti mando il preventivo scritto entro un giorno lavorativo. Se mi hai lasciato il cellulare, ti scrivo su WhatsApp.</p>
-        <div class="mt-1">{btn_wa("Parliamone su WhatsApp", "Ciao Octavian, ho appena compilato il preventivo sul sito. ")}</div></div>
-      <div class="qr-error" id="qr-error">Qualcosa non ha funzionato nell'invio. Scrivimi su WhatsApp al {PHONE} o a {EMAIL}.</div>
-      <button class="btn-quiz-restart" onclick="restartQuiz()">← Ricomincia</button>
-    </div>
+  <div class="card">
+    <h2 style="font-size:1.4rem">Calcola il prezzo adesso</h2>
+    <ul style="list-style:none;padding:0;margin:0">{righe}</ul>
+    <a class="btn btn-call btn-block mt-2" href="{PREVENTIVO_URL}">Calcola il prezzo →</a>
+    <p class="small muted mt-1">Non paghi nulla adesso: prima ricevi il contratto da leggere e firmare. Casi particolari (rifiuti pericolosi, più categorie, tanti mezzi)? Il questionario ti propone una breve chiamata.</p>
+    <div class="mt-1">{btn_wa("Preferisco scrivere su WhatsApp", "Ciao Octavian, vorrei un preventivo per il Responsabile Tecnico. ", "btn-sm")}</div>
   </div>
   <div>
     <div class="card"><h3>Cosa è incluso nel canone</h3><ul class="check-list mt-1">
@@ -298,27 +252,26 @@ def preventivo():
   </div>
 </div></section>
 '''
-    scripts = '<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>\n<script src="/assets/preventivo.js?v=20261026"></script>'
-    return page("/preventivo/", "Preventivo Responsabile Tecnico esterno | Gratuito, risposta in giornata",
-                "Richiedi il preventivo per il tuo Responsabile Tecnico esterno: categoria, mezzi e classe. Ti rispondo con un preventivo scritto entro un giorno lavorativo.",
-                b, [breadcrumb_schema(items)], scripts=scripts)
+    return page("/preventivo/", "Preventivo Responsabile Tecnico esterno | Prezzo subito, gratuito",
+                "Quanto costa un Responsabile Tecnico esterno? Rispondi a 5 domande e vedi subito il prezzo, tutto compreso: iscrizione all'Albo e canone mensile.",
+                b, [breadcrumb_schema(items)])
 
 def privacy():
     b = page_hero([("Home", "/"), ("Privacy", "/privacy/")], "Privacy policy", "Ultimo aggiornamento: ottobre 2026", False) + f'''
 <section class="s"><div class="wrap narrow prose">
 <h2>Titolare del trattamento</h2><p>Octavian Zgardan, Responsabile Tecnico Ambientale — {EMAIL} — tel. {PHONE}.</p>
 <h2>Dati raccolti e finalità</h2>
-<ul><li><strong>Modulo preventivo</strong> (nome, azienda, email, telefono, provincia e risposte al questionario): usati solo per inviarti il preventivo e ricontattarti su tua richiesta. Base giuridica: misure precontrattuali. L'invio avviene tramite il servizio EmailJS.</li>
+<ul><li><strong>Questionario preventivo</strong> (P.IVA, email, cellulare, dati dell'impresa e risposte al questionario): usati solo per inviarti il preventivo e ricontattarti su tua richiesta. Base giuridica: misure precontrattuali. Il questionario è gestito con RTA Hub, il mio gestionale (fornitori: Vercel per l'hosting, Supabase per il database, Resend per le email).</li>
 <li><strong>Messaggi WhatsApp ed email</strong> che mi invii: usati per rispondere alla tua richiesta e, se diventi cliente, per gestire l'incarico.</li>
 <li><strong>Dati di navigazione</strong>: dati tecnici registrati dal servizio di hosting (GitHub Pages) per il funzionamento e la sicurezza del sito.</li></ul>
 <p>Non invio comunicazioni promozionali senza il tuo consenso e non cedo i dati a terzi per finalità di marketing.</p>
 <h2>Cookie e servizi esterni</h2>
 <ul><li>Cookie e memoria locale tecnici, necessari al funzionamento (per esempio, ricordare la chiusura dell'avviso cookie).</li>
 <li>Google Fonts (Google LLC) per i caratteri tipografici: può comportare il trasferimento dell'indirizzo IP negli USA.</li>
-<li>EmailJS, solo nella pagina del preventivo, per l'invio dell'email.</li></ul>
+<li>RTA Hub (Vercel, Supabase, Resend), solo per il questionario preventivo e l'area clienti.</li></ul>
 <h2>Conservazione</h2><p>Le richieste di preventivo non seguite da un incarico sono conservate per massimo 24 mesi. In caso di incarico, i dati sono conservati per 10 anni per gli obblighi fiscali.</p>
 <h2>I tuoi diritti</h2><p>Hai diritto di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità (artt. 15–22 GDPR). Scrivi a {EMAIL}. Puoi proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
-<h2>Trasferimenti extra UE</h2><p>Alcuni fornitori (Google, EmailJS, GitHub) possono trattare dati fuori dall'Unione europea, con le garanzie previste dal GDPR.</p>
+<h2>Trasferimenti extra UE</h2><p>Alcuni fornitori (Google, GitHub, Vercel, Resend) possono trattare dati fuori dall'Unione europea, con le garanzie previste dal GDPR.</p>
 </div></section>'''
     return page("/privacy/", "Privacy policy | Octavian Zgardan Responsabile Tecnico Ambientale",
                 "Informativa privacy del sito responsabiletecnicoambientale.it.", b)

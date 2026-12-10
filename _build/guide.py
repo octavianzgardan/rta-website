@@ -140,7 +140,7 @@ def article_page(slug, tag, title, desc, date, content):
   </article>
   <aside class="article-side">
     <div class="side-cta"><h3>Hai un dubbio sulla tua situazione?</h3><p>Scrivimi su WhatsApp: rispondo in giornata, la prima risposta è gratis.</p>{btn_wa("WhatsApp", "Ciao Octavian, ho letto la guida «" + title + "» e ho una domanda: ", "btn-block")}{btn_call(None, "btn-block")}</div>
-    <a class="card" href="/preventivo/"><h3>Preventivo gratuito</h3><p>Ti rispondo con un preventivo scritto entro un giorno lavorativo.</p><span class="more">Richiedilo →</span></a>
+    <a class="card" href="/preventivo/"><h3>Preventivo gratuito</h3><p>Rispondi a 5 domande e vedi subito il prezzo, tutto compreso.</p><span class="more">Calcolalo →</span></a>
   </aside>
 </div></section>
 {cta_band()}'''
