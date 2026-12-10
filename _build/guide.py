@@ -33,7 +33,7 @@ DESCS = {
     "1": "Chi è il Responsabile Tecnico dell'Albo Gestori Ambientali, cosa fa, chi può esserlo dopo la Delibera 6/2025 e quanto costa un RT esterno.",
     "2": "Categoria 4 o Categoria 5 dell'Albo Gestori Ambientali: differenze tra rifiuti non pericolosi e pericolosi e come capire dove rientra la tua azienda.",
     "3": "Come iscriversi all'Albo Nazionale Gestori Ambientali passo passo: prerequisiti, documenti, pagamenti, tempi e durata dell'iscrizione.",
-    "4": "RENTRI e FIR digitale per le aziende di trasporto rifiuti: obblighi dal 15 settembre 2026, chi è obbligato, costi e iscrizione.",
+    "4": "RENTRI e FIR digitale per le aziende di trasporto rifiuti: obblighi dal 16 settembre 2026, chi è obbligato, costi e iscrizione.",
     "5": "Classi dimensionali dell'Albo Gestori Ambientali dalla F alla A: tonnellate, requisiti e come passare alla classe superiore.",
     "6": "Nuovo mezzo per il trasporto rifiuti: cosa comunicare all'Albo entro 30 giorni, documenti, idoneità tecnica e utilizzo immediato.",
     "7": "Categoria 6 dell'Albo per il trasporto transfrontaliero di rifiuti: chi deve iscriversi, regole europee sulle spedizioni e pratica.",
@@ -44,17 +44,18 @@ NEW = [
     {
         "slug": "responsabile-tecnico-dimesso-30-giorni",
         "tag": "Urgente",
-        "title": "Il tuo Responsabile Tecnico se ne va: cosa fare entro 30 giorni per non perdere l'iscrizione",
-        "desc": "Il Responsabile Tecnico ha lasciato l'incarico? Hai 30 giorni per nominarne uno nuovo all'Albo Gestori Ambientali. Cosa fare, documenti e rischi.",
+        "title": "Il tuo Responsabile Tecnico se ne va: 30 giorni per comunicarlo, 90 per sostituirlo",
+        "desc": "Il Responsabile Tecnico ha lasciato l'incarico? Hai 30 giorni per comunicarlo all'Albo e al massimo 90 per nominarne uno nuovo. Cosa fare, documenti e rischi.",
         "date": "2026-10-26",
         "content": """
 <p>Il tuo Responsabile Tecnico va in pensione, si dimette, cambia lavoro o non supera la verifica di aggiornamento. Succede più spesso di quanto si pensi, e quasi sempre nel momento sbagliato. La regola da ricordare è una sola: <strong>l'impresa non può restare senza RT</strong>, e hai un tempo limitato per sostituirlo.</p>
-<h2>Il termine: 30 giorni</h2>
-<p>Quando il Responsabile Tecnico cessa l'incarico, l'impresa deve nominarne uno nuovo e comunicarlo all'Albo entro 30 giorni. Se il termine passa senza un nuovo RT idoneo, la Sezione regionale avvia la cancellazione dell'iscrizione per le categorie interessate.</p>
+<h2>I termini: 30 giorni per comunicare, 90 per sostituire</h2>
+<p>La regola è nella Delibera n. 1 del 30 gennaio 2020 dell'Albo. Quando il Responsabile Tecnico cessa l'incarico, l'impresa deve <strong>comunicarlo alla Sezione regionale entro 30 giorni</strong>, indicando quale legale rappresentante svolge le funzioni di RT nel frattempo. Da quella comunicazione l'impresa può continuare a lavorare per <strong>al massimo 90 giorni</strong>, entro i quali deve essere nominato un nuovo RT idoneo.</p>
+<p>Se i 90 giorni passano senza un nuovo RT, l'impresa non può più presentare variazioni né rinnovi per quelle categorie e la Sezione regionale può avviare la cancellazione delle categorie interessate. Se l'RT se ne va perché non ha superato la verifica di idoneità, i termini possono essere diversi: controlliamoli insieme.</p>
 <p>La cancellazione è molto peggio di una sanzione: per tornare a trasportare quei rifiuti serve una nuova iscrizione, con nuovi costi, nuovi tempi e mezzi fermi nel frattempo.</p>
 <h2>Cosa fare, in ordine</h2>
 <ol>
-<li><strong>Annota la data di cessazione</strong> del vecchio RT: è da lì che partono i 30 giorni.</li>
+<li><strong>Annota la data di cessazione</strong> del vecchio RT: da lì partono i 30 giorni per comunicarla all'Albo.</li>
 <li><strong>Individua il nuovo RT</strong>: un dipendente con i requisiti, il titolare se ha i requisiti della <a href="/guide/delibera-6-2025-legale-rappresentante-rt/">Delibera 6/2025</a>, oppure un RT esterno.</li>
 <li><strong>Prepara i documenti</strong>: documento d'identità del legale rappresentante, intercalare RT firmato, dichiarazione di compatibilità dell'incarico del nuovo RT con gli altri suoi incarichi.</li>
 <li><strong>Presenta la variazione all'Albo</strong> tramite il portale telematico, con la PEC aziendale attiva.</li>
@@ -88,7 +89,7 @@ NEW = [
 <h2>Chi resta scoperto</h2>
 <p>Il caso più frequente è il titolare di una ditta individuale, magari un autospurgo o un piccolo trasportatore, con tanti anni di esperienza ma senza diploma superiore. Con le nuove regole non può più autonominarsi Responsabile Tecnico. Le alternative sono due: superare la verifica di idoneità presso l'Albo, oppure nominare un RT esterno.</p>
 <h2>E se il Responsabile Tecnico non supera la verifica?</h2>
-<p>Le sessioni di verifica del 2026 sono ripartite con quiz nuovi, e non tutti le superano al primo tentativo. In alcune situazioni il legale rappresentante può coprire il ruolo per un periodo limitato, ma è una soluzione temporanea. Se l'impresa resta senza RT valgono i <a href="/guide/responsabile-tecnico-dimesso-30-giorni/">30 giorni per la sostituzione</a>.</p>
+<p>Le sessioni di verifica del 2026 sono ripartite con quiz nuovi, e non tutti le superano al primo tentativo. In alcune situazioni il legale rappresentante può coprire il ruolo per un periodo limitato, ma è una soluzione temporanea. Se l'impresa resta senza RT valgono i <a href="/guide/responsabile-tecnico-dimesso-30-giorni/">termini per la sostituzione</a>: 30 giorni per comunicarlo all'Albo, al massimo 90 per il nuovo RT.</p>
 <h2>Cosa ti conviene fare</h2>
 <ol>
 <li>Controlla chi è oggi l'RT della tua impresa e con quali requisiti è stato nominato.</li>
@@ -101,11 +102,11 @@ NEW = [
     {
         "slug": "fir-digitale-problemi-trasportatori",
         "tag": "FIR digitale",
-        "title": "FIR digitale dal 15 settembre 2026: i problemi più comuni dei trasportatori e come risolverli",
+        "title": "FIR digitale dal 16 settembre 2026: i problemi più comuni dei trasportatori e come risolverli",
         "desc": "FIR digitale (xFIR) e RENTRI per trasportatori: iscrizione con attività sbagliata, deleghe, firma, app, registro non trasmesso. Problemi comuni e soluzioni.",
         "date": "2026-10-26",
         "content": """
-<p>Dal <strong>15 settembre 2026</strong> il formulario cartaceo non è più valido per i soggetti iscritti al RENTRI: i rifiuti viaggiano con il FIR digitale (xFIR). Nelle prime settimane ho visto ripetersi sempre gli stessi intoppi. Eccoli, con la soluzione.</p>
+<p>Dal <strong>16 settembre 2026</strong> il formulario cartaceo non è più valido per i soggetti iscritti al RENTRI: i rifiuti viaggiano con il FIR digitale (xFIR). Nelle prime settimane ho visto ripetersi sempre gli stessi intoppi. Eccoli, con la soluzione.</p>
 <h2>1. Iscrizione RENTRI con l'attività sbagliata</h2>
 <p>Chi fa solo trasporto deve risultare iscritto come trasportatore, senza attività che non svolge (per esempio il recupero). Un'attività sbagliata complica tutto il resto, dai formulari al registro. <strong>Soluzione:</strong> verifica i dati dell'iscrizione nella tua area RENTRI e correggili se serve.</p>
 <h2>2. Chi compila non è abilitato</h2>

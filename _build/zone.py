@@ -174,7 +174,7 @@ PRESTANOME_FAQ = [
     ("Posso cambiare RT anche se il mio non ha fatto niente di grave?",
      "Sì, l'impresa può cambiare Responsabile Tecnico quando vuole, con una variazione all'Albo che nomina il nuovo RT. Per i tempi conviene guardare insieme il contratto che hai con il vecchio RT."),
     ("Rischio di restare senza RT durante il cambio?",
-     "No, se coordiniamo le date: prima preparo la nomina, poi il vecchio incarico si chiude. Se invece è il tuo RT a lasciare, hai 30 giorni per nominarne uno nuovo."),
+     "No, se coordiniamo le date: prima preparo la nomina, poi il vecchio incarico si chiude. Se invece è il tuo RT a lasciare, hai 30 giorni per comunicarlo all'Albo e 90 per nominarne uno nuovo."),
     ("Cosa cambia con te?",
      "Ti seguo davvero: controllo mezzi, codici EER e impianti, ti avviso delle scadenze e lascio traccia di tutto nella tua area clienti online. Rispondo su WhatsApp in giornata."),
     ("Devo rifare l'iscrizione?",

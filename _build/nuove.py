@@ -11,7 +11,7 @@ HOME_FAQ = [
     ("Ho già un RT ma non mi trovo bene. Posso cambiarlo?",
      "Sì, in qualsiasi momento. Si nomina il nuovo Responsabile Tecnico con una variazione all'Albo: preparo io intercalare e dichiarazione di compatibilità, tu firmi. Vedi <a href=\"/cambio-responsabile-tecnico/\">come funziona il cambio di RT</a>."),
     ("Il mio RT se ne va: quanto tempo ho?",
-     "Devi nominare un nuovo Responsabile Tecnico e comunicarlo all'Albo entro 30 giorni, altrimenti la Sezione regionale può cancellare le categorie interessate. Scrivimi subito."),
+     "Hai 30 giorni per comunicare all'Albo che il tuo RT ha lasciato e al massimo 90 giorni per nominarne uno nuovo. Dopo, la Sezione regionale può cancellare le categorie interessate. Scrivimi subito."),
     ("Sono titolare: posso fare io da Responsabile Tecnico?",
      "Dal 2 gennaio 2026, con la Delibera n. 6/2025 dell'Albo, il legale rappresentante può essere dispensato dalla verifica solo se ha tre anni di esperienza e un diploma di scuola superiore, e comunque può fare l'RT solo per la propria impresa. Se non rientri nei requisiti, ti serve un RT esterno."),
     ("Un RT esterno a distanza è valido?",
@@ -65,8 +65,8 @@ def home():
   <h2 class="t">Ti seguo anche se sei già iscritto.</h2>
   <div class="grid g3 mt-2">
     <a class="card" href="/cambio-responsabile-tecnico/"><span class="badge">Cambio RT</span><h3>Vuoi un Responsabile Tecnico migliore</h3><p>Non risponde, non ti avvisa delle scadenze, non lo vedi mai. Cambiarlo è semplice e la pratica la preparo io.</p><span class="more">Come si cambia RT →</span></a>
-    <a class="card" href="/cambio-responsabile-tecnico/"><span class="badge">Scadenza 30 giorni</span><h3>Il tuo RT se ne va</h3><p>Pensione, dimissioni, verifica non superata: hai 30 giorni per nominarne un altro.</p><span class="more">Cosa fare →</span></a>
-    <a class="card" href="/fir-digitale-xfir/"><span class="badge">Obbligo dal 15/09/2026</span><h3>Il FIR digitale ti blocca</h3><p>Iscrizione RENTRI, deleghe, firma, app sul telefono: lo sistemo io, oppure gestisco io i tuoi formulari.</p><span class="more">FIR digitale →</span></a>
+    <a class="card" href="/cambio-responsabile-tecnico/"><span class="badge">Scadenze 30 e 90 giorni</span><h3>Il tuo RT se ne va</h3><p>Pensione, dimissioni, verifica non superata: 30 giorni per comunicarlo all'Albo, 90 per nominarne un altro.</p><span class="more">Cosa fare →</span></a>
+    <a class="card" href="/fir-digitale-xfir/"><span class="badge">Obbligo dal 16/09/2026</span><h3>Il FIR digitale ti blocca</h3><p>Iscrizione RENTRI, deleghe, firma, app sul telefono: lo sistemo io, oppure gestisco io i tuoi formulari.</p><span class="more">FIR digitale →</span></a>
   </div>
 </div></section>
 
@@ -90,7 +90,7 @@ def home():
     <ul class="check-list">
       <li>Attestazione di idoneità dei mezzi e verifica dei codici EER autorizzati</li>
       <li>Controllo delle iscrizioni di impianti e destinatari a cui conferisci</li>
-      <li>Registro delle verifiche, videoverifiche dei mezzi e visite in sede quando servono</li>
+      <li>Registro delle verifiche documentali e videoverifiche dei mezzi; visite in sede su richiesta</li>
       <li>Procedure da seguire in caso di incidente o controllo su strada</li>
       <li>Avvisi su scadenze: diritto annuale entro il 30 aprile, rinnovi, MUD</li>
     </ul>
@@ -160,7 +160,7 @@ ISCR_FAQ = [
     ("Posso trasportare mentre aspetto l'iscrizione?",
      "No. Puoi trasportare rifiuti per conto terzi solo dopo il provvedimento di iscrizione, con i mezzi e i codici EER autorizzati."),
     ("Dopo l'iscrizione cosa devo fare?",
-     "Iscriverti al RENTRI e organizzare il FIR digitale, obbligatorio dal 15 settembre 2026. Lo facciamo insieme, fino al primo formulario."),
+     "Iscriverti al RENTRI e organizzare il FIR digitale, obbligatorio dal 16 settembre 2026. Lo facciamo insieme, fino al primo formulario."),
 ]
 
 def iscrizione():
@@ -216,7 +216,7 @@ CAMBIO_FAQ = [
     ("Cosa serve da parte mia?",
      "Documento d'identità del legale rappresentante e la firma dell'intercalare RT, che ti preparo io. La dichiarazione di compatibilità dell'incarico la preparo e la firmo io."),
     ("Il mio RT se ne va da solo: quanto tempo ho?",
-     "30 giorni dalla cessazione dell'incarico per nominarne uno nuovo e comunicarlo all'Albo. Se il termine passa, la Sezione regionale avvia la cancellazione delle categorie interessate."),
+     "30 giorni dalla cessazione per comunicarla all'Albo, poi al massimo 90 giorni per nominare il nuovo RT; nel frattempo le funzioni le svolge il legale rappresentante. Se i 90 giorni passano, la Sezione regionale può cancellare le categorie interessate."),
     ("Cambiando RT devo rifare l'iscrizione?",
      "No. L'iscrizione resta la stessa: cambia solo il nominativo del Responsabile Tecnico."),
 ]
@@ -224,7 +224,7 @@ CAMBIO_FAQ = [
 def cambio_rt():
     items = [("Home", "/"), ("Cambio Responsabile Tecnico", "/cambio-responsabile-tecnico/")]
     b = page_hero(items, "Cambiare Responsabile Tecnico: per scelta o perché il tuo se ne va",
-                  "Se il tuo RT non risponde, non ti avvisa delle scadenze o non sai nemmeno cosa fa, puoi cambiarlo quando vuoi. Se invece lascia l'incarico lui, hai 30 giorni per sostituirlo. In entrambi i casi la pratica la preparo io.",
+                  "Se il tuo RT non risponde, non ti avvisa delle scadenze o non sai nemmeno cosa fa, puoi cambiarlo quando vuoi. Se invece lascia l'incarico lui, hai 30 giorni per comunicarlo e 90 per sostituirlo. In entrambi i casi la pratica la preparo io.",
                   True, "Ciao Octavian, vorrei cambiare Responsabile Tecnico. La ditta è: ") + f'''
 <section class="s"><div class="wrap">
   <div class="grid g2">
@@ -238,10 +238,10 @@ def cambio_rt():
         <li>Ogni piccola variazione è un costo extra a sorpresa</li>
       </ul>
       <p class="mt-1"><strong>Un RT che non segue davvero l'impresa è un rischio per te</strong>: in caso di controllo l'incarico deve risultare effettivo.</p></div>
-    <div class="card urgent"><span class="badge">Scadenza 30 giorni</span><h3>Il tuo RT se ne va</h3>
-      <p>Pensione, dimissioni, verifica di idoneità non superata. Dalla cessazione dell'incarico hai 30 giorni per nominare un nuovo RT, altrimenti la Sezione regionale avvia la cancellazione delle categorie.</p>
+    <div class="card urgent"><span class="badge">Scadenze 30 e 90 giorni</span><h3>Il tuo RT se ne va</h3>
+      <p>Pensione, dimissioni, verifica di idoneità non superata. Dalla cessazione hai 30 giorni per comunicarla all'Albo e al massimo 90 per nominare un nuovo RT; dopo, la Sezione regionale può cancellare le categorie.</p>
       <p class="mt-1">Scrivimi appena lo sai: controllo subito la tua posizione e ti dico se e come facciamo in tempo.</p>
-      <p class="mt-1">Guida: <a href="/guide/responsabile-tecnico-dimesso-30-giorni/">cosa fare entro 30 giorni</a>.</p></div>
+      <p class="mt-1">Guida: <a href="/guide/responsabile-tecnico-dimesso-30-giorni/">cosa fare e in che tempi</a>.</p></div>
   </div>
 </div></section>
 <section class="s white"><div class="wrap split">
@@ -258,7 +258,7 @@ def cambio_rt():
 </div></section>
 {cta_band("Vuoi cambiare RT?", "Scrivimi: ti rispondo in giornata e ti dico come facciamo, senza impegno.", "Ciao Octavian, vorrei cambiare Responsabile Tecnico. La ditta è: ")}
 '''
-    return page("/cambio-responsabile-tecnico/", "Cambio Responsabile Tecnico Albo Gestori Ambientali | Nuovo RT entro 30 giorni",
+    return page("/cambio-responsabile-tecnico/", "Cambio Responsabile Tecnico Albo Gestori Ambientali | Per scelta o se il tuo RT lascia",
                 "Vuoi un Responsabile Tecnico che risponde davvero, o il tuo RT ha lasciato l'incarico? Cambio RT con variazione all'Albo, pratica preparata da me. Tel. 347 291 5487.",
                 b, [breadcrumb_schema(items), faq_schema(CAMBIO_FAQ)])
 

@@ -5,7 +5,7 @@ RT_FAQ = [
     ("Chi è obbligato ad avere un Responsabile Tecnico?",
      "Le imprese iscritte all'Albo Nazionale Gestori Ambientali nelle categorie ordinarie, come la 1, la 4 e la 5: in pratica chi trasporta rifiuti per conto di altri."),
     ("Cosa succede se l'impresa resta senza RT?",
-     "Va nominato un nuovo RT entro 30 giorni. Altrimenti la Sezione regionale avvia la cancellazione dalle categorie per cui manca il Responsabile Tecnico, e da quel momento non puoi più trasportare quei rifiuti."),
+     "La cessazione va comunicata all'Albo entro 30 giorni e il nuovo RT va nominato al massimo entro 90; nel frattempo le funzioni le svolge il legale rappresentante. Se i 90 giorni passano, la Sezione regionale può cancellare le categorie senza RT, e da quel momento non puoi più trasportare quei rifiuti."),
     ("Puoi essere RT di più aziende?",
      "Sì. Per ogni incarico consegno all'impresa la dichiarazione di compatibilità con gli altri incarichi, come richiesto dall'Albo, e accetto solo il numero di clienti che riesco a seguire davvero."),
     ("Cosa è incluso nel canone?",
@@ -57,7 +57,7 @@ def rt_esterno():
 
 FIR_FAQ = [
     ("Posso ancora usare il FIR cartaceo?",
-     "No, dal 15 settembre 2026 i soggetti iscritti al RENTRI devono usare il FIR digitale. Il cartaceo è ammesso solo nei casi di malfunzionamento del sistema previsti dalle regole ministeriali."),
+     "No, dal 16 settembre 2026 i soggetti iscritti al RENTRI devono usare il FIR digitale. Il cartaceo è ammesso solo nei casi di malfunzionamento del sistema previsti dalle regole ministeriali."),
     ("Faccio solo trasporto: cosa devo fare sul RENTRI?",
      "L'impresa va iscritta con l'attività corretta (solo trasporto), con le unità locali e le persone abilitate. Poi servono il certificato per la firma e l'app sul telefono degli autisti. Se trasporti per conto di produttori non iscritti, sei spesso tu a dover emettere il formulario."),
     ("Se un FIR ha un errore?",
@@ -69,7 +69,7 @@ FIR_FAQ = [
 def fir():
     items = [("Home", "/"), ("FIR digitale e RENTRI", "/fir-digitale-xfir/")]
     b = page_hero(items, "FIR digitale (xFIR) e RENTRI per trasportatori",
-                  "Dal 15 settembre 2026 il formulario è solo digitale. Se ogni FIR ti fa perdere mezz'ora, o non riesci proprio a emetterlo, te lo configuro io. Oppure lo gestisco io per conto tuo, a formulario o con un forfait mensile.",
+                  "Dal 16 settembre 2026 il formulario è solo digitale. Se ogni FIR ti fa perdere mezz'ora, o non riesci proprio a emetterlo, te lo configuro io. Oppure lo gestisco io per conto tuo, a formulario o con un forfait mensile.",
                   True, "Ciao Octavian, ho un problema con il FIR digitale / RENTRI: ") + f'''
 <section class="s"><div class="wrap">
   <div class="grid g2">
@@ -99,7 +99,7 @@ def fir():
 {cta_band("Bloccato con un FIR adesso?", "Mandami uno screenshot dell'errore su WhatsApp: ti dico cosa fare.", "Ciao Octavian, ho questo errore con il FIR digitale: ")}
 '''
     return page("/fir-digitale-xfir/", "FIR digitale (xFIR) e RENTRI per trasportatori | Configurazione e gestione",
-                "Dal 15 settembre 2026 il FIR è solo digitale. Configurazione RENTRI per trasportatori, oppure gestione dei FIR per tuo conto. Prezzo su misura in base ai FIR che fai. Risposta in giornata.",
+                "Dal 16 settembre 2026 il FIR è solo digitale. Configurazione RENTRI per trasportatori, oppure gestione dei FIR per tuo conto. Prezzo su misura in base ai FIR che fai. Risposta in giornata.",
                 b, [breadcrumb_schema(items), faq_schema(FIR_FAQ)])
 
 def variazioni():
