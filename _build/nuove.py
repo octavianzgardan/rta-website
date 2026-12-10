@@ -7,7 +7,7 @@ HOME_FAQ = [
     ("Quanto tempo ci vuole per iscriversi?",
      "La preparazione dipende da quanto velocemente raccogliamo i documenti: di solito pochi giorni. Poi decide la Sezione regionale dell'Albo nelle sue sedute, indicativamente qualche settimana. Non ti prometto tempi che non dipendono da me."),
     ("Quanto costa?",
-     "Dipende da categoria, numero di mezzi, classe e servizi che ti servono. Ti mando un preventivo scritto in giornata, gratis e senza impegno. Gli oneri pubblici dell'Albo li indico sempre a parte, voce per voce."),
+     "Dipende da categoria, numero di mezzi e servizi che ti servono. Per il caso più comune (Categoria 4, rifiuti non pericolosi) rispondi a cinque domande nella pagina <a href=\"/preventivo/\">Preventivo</a> e vedi subito il prezzo, tutto compreso. Gli oneri pubblici dell'Albo li indico sempre a parte, voce per voce."),
     ("Ho già un RT ma non mi trovo bene. Posso cambiarlo?",
      "Sì, in qualsiasi momento. Si nomina il nuovo Responsabile Tecnico con una variazione all'Albo: preparo io intercalare e dichiarazione di compatibilità, tu firmi. Vedi <a href=\"/cambio-responsabile-tecnico/\">come funziona il cambio di RT</a>."),
     ("Il mio RT se ne va: quanto tempo ho?",

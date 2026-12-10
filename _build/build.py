@@ -3,7 +3,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from layout import SITE, UPDATED
-import pages, guide
+import pages, guide, zone
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -34,6 +34,13 @@ add("/chi-sono/", pages.chi_sono())
 add("/contatti/", pages.contatti())
 add("/preventivo/", pages.preventivo())
 add("/privacy/", pages.privacy())
+for _r in zone.REGIONI:
+    add(f"/responsabile-tecnico/{_r}/", zone.regione(_r))
+for _c in zone.CITTA:
+    add(f"/responsabile-tecnico/{_c}/", zone.citta(_c))
+add("/settori/plastiche-agricole/", zone.settore_plastiche())
+add("/settori/verde-giardinaggio/", zone.settore_verde())
+add("/cambiare-responsabile-tecnico-prestanome/", zone.prestanome())
 add("/area-clienti/", pages.area_clienti(), False)
 add("/attiva/", pages.attiva(), False)
 add("/404.html", pages.not_found(), False)
