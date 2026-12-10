@@ -6,8 +6,8 @@ SITE = "https://responsabiletecnicoambientale.it"
 PHONE = "347 291 5487"
 TEL = "+393472915487"
 EMAIL = "octavian@responsabiletecnicoambientale.it"
-# Client area on RTA Hub (switch to https://area.responsabiletecnicoambientale.it once the subdomain is live)
-AREA_URL = "https://rta-hub.vercel.app/area"
+# Client area on RTA Hub (area. subdomain points to the Vercel project; its home is the Area clienti page)
+AREA_URL = "https://area.responsabiletecnicoambientale.it"
 UPDATED = "2026-10-26"
 UPDATED_IT = "26 ottobre 2026"
 
