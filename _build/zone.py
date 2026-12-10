@@ -109,8 +109,8 @@ def citta(slug):
 PLASTICHE_FAQ = [
     ("Raccolgo teli e film agricoli dalle aziende agricole: mi serve l'Albo?",
      "Sì: se trasporti rifiuti prodotti da altri, cioè dalle aziende agricole, ti serve l'iscrizione all'Albo in Categoria 4 con un Responsabile Tecnico."),
-    ("Quali codici EER si usano?",
-     "Per teli e film plastici di solito 02 01 04 (rifiuti plastici, esclusi gli imballaggi); per gli imballaggi in plastica 15 01 02. I contenitori con residui di sostanze pericolose, come i fitofarmaci, hanno l'asterisco (15 01 10*): servirebbe la Categoria 5. I codici li scegliamo insieme in base a cosa raccogli davvero."),
+    ("Quali codici EER mi servono?",
+     "Li scegliamo insieme in base a cosa raccogli davvero e agli impianti dove conferisci. Se tra i rifiuti ci sono anche quelli pericolosi, serve la Categoria 5."),
     ("Dove conferisco?",
      "A impianti autorizzati per quei codici. Prima di ogni nuovo impianto verifico l'autorizzazione, come deve fare l'RT."),
 ]
@@ -141,10 +141,10 @@ def settore_plastiche():
 VERDE_FAQ = [
     ("Faccio manutenzione del verde: mi serve l'RT?",
      "Dipende da chi è il produttore dei rifiuti che trasporti. Se trasporti sfalci e potature prodotti da altri, in conto terzi, ti serve la Categoria 4 con un Responsabile Tecnico. Se trasporti solo i rifiuti che produci tu con la tua attività, di solito basta la Categoria 2-bis, senza RT. Scrivimi e verifichiamo il tuo caso prima di iscriverti."),
-    ("Quale codice EER si usa per sfalci e potature?",
-     "Di solito 20 02 01 (rifiuti biodegradabili). Lo confermiamo in base a dove nascono i rifiuti e a quale impianto li porti."),
+    ("Quali codici EER mi servono?",
+     "Li scegliamo insieme in base a dove nascono i rifiuti e all'impianto dove li porti."),
     ("Dove li porto?",
-     "A impianti di compostaggio o di recupero autorizzati per quel codice. Verifico io l'autorizzazione dell'impianto."),
+     "A impianti di compostaggio o di recupero autorizzati. Verifico io l'autorizzazione dell'impianto."),
 ]
 
 def settore_verde():
